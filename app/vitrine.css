@@ -142,3 +142,9 @@
 #rs .magbuy:hover{background:#0326a7}
 #rs .glass a{color:white;font-weight:700}
 @media(max-width:560px){#rs .magbuy{font-size:12px;padding:10px 2px}#rs .cards .info small{font-size:12px}#rs .info .actions{gap:3px}#rs .aviso{font-size:13px}}
+
+/* Fotos reais dos produtos Magalu */
+#rs .magfoto-real{background:#fff;border:1px solid #eef1f6;display:grid;place-items:center;overflow:hidden;padding:10px}
+#rs .magfoto-real .desenho{display:grid;place-items:center;width:100%;height:100%}
+#rs .magfoto-real img{width:100%;height:100%;object-fit:contain;transition:transform .25s ease}
+#rs article:hover .magfoto-real img{transform:scale(1.04)}
