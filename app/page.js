@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState,useRef} from "react";
 import {brl} from "../data/produtos";
+import {getSupabase} from "../lib/supabase";
 import "./arte.css";
 import "./vitrine.css";
 
@@ -82,6 +83,44 @@ export default function Home(){
  const [msg,D]=useState(""),[ativo,A]=useState(null),[ok,K]=useState(false);
  const dialog=useRef(null);
  const [vigente,V]=useState(false);
+ const [user,setUser]=useState(null),[emailLogin,setEmailLogin]=useState(""),[authMsg,setAuthMsg]=useState("");
+ const [whats,setWhats]=useState(""),[aceitaWhats,setAceitaWhats]=useState(false),[perfilMsg,setPerfilMsg]=useState("");
+ const authDialog=useRef(null);
+ useEffect(()=>{
+  const sb=getSupabase();if(!sb)return;
+  const carregarPerfil=async(u)=>{
+   if(!u){setWhats("");setAceitaWhats(false);return}
+   const {data}=await sb.from("perfis_alerta").select("whatsapp,aceita_whatsapp").eq("user_id",u.id).maybeSingle();
+   if(data){setWhats(data.whatsapp||"");setAceitaWhats(!!data.aceita_whatsapp)}
+  };
+  sb.auth.getSession().then(({data})=>{const u=data?.session?.user||null;setUser(u);carregarPerfil(u)});
+  const {data:sub}=sb.auth.onAuthStateChange((_ev,session)=>{const u=session?.user||null;setUser(u);carregarPerfil(u)});
+  return ()=>sub?.subscription?.unsubscribe();
+ },[]);
+ function abrirLogin(motivo=""){setAuthMsg(motivo);authDialog.current?.showModal()}
+ async function entrarGoogle(){
+  const sb=getSupabase();
+  if(!sb)return setAuthMsg("Login indisponível neste ambiente.");
+  setAuthMsg("Redirecionando para o Google...");
+  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin}});
+  if(error)setAuthMsg("Não foi possível iniciar o login com Google: "+error.message);
+ }
+ async function entrarEmail(e){
+  e.preventDefault();const sb=getSupabase();
+  if(!sb)return setAuthMsg("Login indisponível neste ambiente.");
+  const addr=emailLogin.trim();if(!addr)return;
+  const {error}=await sb.auth.signInWithOtp({email:addr,options:{emailRedirectTo:window.location.origin}});
+  setAuthMsg(error?"Erro: "+error.message:"Enviamos um link de acesso para "+addr+".");
+ }
+ async function sair(){const sb=getSupabase();if(sb)await sb.auth.signOut();setUser(null)}
+ async function salvarWhatsapp(e){
+  e.preventDefault();const sb=getSupabase();
+  if(!sb||!user)return abrirLogin("Entre com sua conta Google para salvar seu WhatsApp.");
+  const limpo=whats.replace(/\D/g,"");
+  if(limpo&&limpo.length<10)return setPerfilMsg("Informe DDD + número (ex.: 11999999999).");
+  const {error}=await sb.from("perfis_alerta").upsert({user_id:user.id,email:user.email,whatsapp:limpo||null,aceita_whatsapp:!!aceitaWhats&&!!limpo,updated_at:new Date().toISOString()});
+  setPerfilMsg(error?"Erro ao salvar: "+error.message:"Preferência de alerta salva na sua conta.");
+ }
  useEffect(()=>{
   const atualizar=()=>V(new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Sao_Paulo"}).format(new Date())===consulta);
   atualizar();const timer=setInterval(atualizar,30000);return ()=>clearInterval(timer);
@@ -131,13 +170,18 @@ export default function Home(){
  function buscar(e){
   e.preventDefault();const v=q.trim();
   if(/^(https?:|www\.)/i.test(v)){
+   if(!user){abrirLogin("Faça login com Google para salvar links e monitorar preços.");return}
    const item=restaurar(v);if(item)item.nome=catalogo.find(p=>p.url===item.url)?.nome||"";
    if(!item)return D("Use o endereço completo do produto, com https://. Abra links curtos na loja antes de copiar.");
    if(links.some(x=>x.chave===item.chave))return D("Esse produto já está nos seus links.");
-   if(gravar(chave,[item,...links],setLinks)){Q("");D("Link salvo. Registre o preço em Meus links.");document.getElementById("salvos").scrollIntoView()}
+   if(gravar(chave,[item,...links],setLinks)){
+    const sb=getSupabase();
+    if(sb&&user)sb.from("links_monitorados").upsert({user_id:user.id,chave:item.chave,loja:item.loja,url:item.url,nome:item.nome},{onConflict:"user_id,chave"});
+    Q("");D("Link salvo na sua conta. Registre o preço em Meus links.");document.getElementById("salvos").scrollIntoView();
+   }
   }else{filtrar("Destaques");T(v);Q(v);document.getElementById("vitrine").scrollIntoView()}
  }
- const mostrar=(p)=>{A(p);dialog.current.showModal()};
+ const mostrar=(p)=>{if(!user){abrirLogin("Entre com Google para criar metas e monitorar preços.");return}A(p);dialog.current.showModal()};
  const lista=catalogo.filter(p=>(cat==="Destaques"||(cat==="Favoritos"&&fav.includes(p.nome))||(cat==="Até R$ 100"&&(!vigente||p.preco<=100))||cat===p.grupo)
  &&(loja==="Todas"||p.loja===loja)&&normal(p.nome+" "+p.grupo+" "+p.detalhe+" "+p.loja).includes(normal(termo)))
  .sort((a,b)=>ordem==="Nome"?a.nome.localeCompare(b.nome,"pt-BR"):vigente&&ordem==="Menor preço"?a.preco-b.preco:0);
@@ -156,7 +200,9 @@ export default function Home(){
  <a className="wide" href="#vitrine" onClick={()=>filtrar("Destaques")}>Vitrine</a>
  <button onClick={()=>mostrar(null)}>Minhas metas ({Object.keys(metas).length})</button>
  <a aria-label="Favoritos" href="#vitrine" onClick={()=>filtrar("Favoritos")}>♡ {fav.length}</a>
- <a href="#salvos">Meus links ({links.length})</a></nav></header>
+ <a href="#salvos">Meus links ({links.length})</a>
+ {user?<button className="btn-user" onClick={sair} title={user.email}>{(user.user_metadata?.full_name||user.email||"Conta").split(" ")[0]} · Sair</button>:<button className="btn-login" onClick={()=>abrirLogin("")}>Entrar</button>}
+ </nav></header>
  <main>
  <div className="banner"><div className="wrap stage">
  <svg className="hero-art" viewBox="0 0 640 360" fill="none" aria-hidden="true">
@@ -208,8 +254,14 @@ export default function Home(){
  <div className="row actions"><a className="magbuy" href={p.url} target="_blank" rel="sponsored noopener">Ver no Magalu ↗</a>
  <button aria-label={"Definir meta para "+p.nome} onClick={()=>mostrar(p)} style={{color:metas[p.nome]?"#073ff5":"inherit"}}><Sino/></button></div></div>
  </article>})}</div></section>
-<section className="sheet reveal" id="salvos"><h3>Meus links ({links.length})</h3>
- <p>Salve um link pela busca acima e registre o preço que viu na loja. Os dados ficam neste navegador e neste endereço. Sem consulta automática ou envio de notificações.</p>
+<section className="sheet reveal" id="salvos"><div className="row spread"><h3>Meus links e alertas ({links.length})</h3>{!user&&<button className="btn-login-dark" onClick={()=>abrirLogin("Entre com Google para monitorar seus links e ativar alertas.")}>Entrar com Google</button>}</div>
+ <p>{user?"Sua conta está conectada ("+user.email+"). Cole um link na busca acima para monitorar.":"A vitrine é aberta para todos. Para salvar links, monitorar preços e receber alertas, entre com sua conta Google."}</p>
+ {user&&<form className="whats-box" onSubmit={salvarWhatsapp}>
+  <label className="whats-field"><span>WhatsApp para alertas (opcional)</span><input type="tel" value={whats} onChange={e=>setWhats(e.target.value)} placeholder="(11) 99999-9999" maxLength={20}/></label>
+  <label className="whats-check"><input type="checkbox" checked={aceitaWhats} onChange={e=>setAceitaWhats(e.target.checked)}/>Quero receber avisos de queda de preço no WhatsApp quando o envio automático for ativado.</label>
+  <button type="submit" className="cta">Salvar WhatsApp</button>
+  {perfilMsg&&<small role="status">{perfilMsg}</small>}
+ </form>}
  {links.map(p=><Registro key={p.chave} item={p} salvar={novo=>gravar(chave,links.map(x=>x.chave===p.chave?novo:x),setLinks)} remover={()=>gravar(chave,links.filter(x=>x.chave!==p.chave),setLinks)}/>)}
  </section>
  <footer>RASSTRO · Compra, pagamento e entrega pela loja de destino.</footer>
@@ -226,6 +278,13 @@ export default function Home(){
  <p>Meta de {brl(metas[p.nome])}{vigente?(p.preco<=metas[p.nome]?" · Preço consultado dentro da meta":" · Preço consultado acima da meta"):""}</p>
  <button onClick={()=>A(p)}>Editar</button> <button onClick={()=>{const nova={...metas};delete nova[p.nome];gravar("rs:metas",nova,M)}}>Remover</button></div>)}</div>}
  <p><small>Metas salvas neste navegador. Não enviamos notificações.</small></p>
+ </dialog>
+ <dialog ref={authDialog} className="auth-dialog" aria-label="Entrar na RASSTRO">
+ <div className="row spread"><strong>Entrar na RASSTRO</strong><button onClick={()=>authDialog.current.close()}>Fechar ×</button></div>
+ <p className="auth-sub">{authMsg||"A vitrine é aberta. Faça login apenas para salvar links, monitorar preços e receber alertas."}</p>
+ <button type="button" className="google-btn" onClick={entrarGoogle}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.4H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.9-5H1.1v3.1C3.1 21.4 7.2 24 12 24Z"/><path fill="#FBBC05" d="M5.1 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.1C.4 8.2 0 10.1 0 12s.4 3.8 1.1 5.4l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.2 0 3.1 2.6 1.1 6.6l4 3.1c1-2.9 3.7-4.9 6.9-4.9Z"/></svg>Continuar com Google</button>
+ <div className="auth-sep"><span>ou por e-mail</span></div>
+ <form onSubmit={entrarEmail} className="auth-email"><input type="email" required value={emailLogin} onChange={e=>setEmailLogin(e.target.value)} placeholder="seuemail@exemplo.com"/><button type="submit" className="cta">Enviar link</button></form>
  </dialog></div>
 }
 const chave = "rasstro:links:v2";
