@@ -27,7 +27,7 @@ function Sino(){
 function normal(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
 export default function Home(){
  const [links,setLinks]=useState([]),[fav,F]=useState([]),[metas,M]=useState({});
- const [q,Q]=useState(""),[termo,T]=useState(""),[cat,C]=useState("Destaques"),[loja,L]=useState("Todas"),[ordem,O]=useState("Padrão");
+ const [q,Q]=useState(""),[qTopo,QT]=useState(""),[termo,T]=useState(""),[cat,C]=useState("Destaques"),[loja,L]=useState("Todas"),[ordem,O]=useState("Padrão");
  const [msg,D]=useState(""),[ativo,A]=useState(null),[ok,K]=useState(false);
  const dialog=useRef(null);
  useEffect(()=>{
@@ -42,7 +42,11 @@ export default function Home(){
   try{localStorage.setItem(k,JSON.stringify(d));set(d);return true}
   catch{D("Sem acesso ao armazenamento do navegador.");return false}
  }
- function filtrar(c){C(c);L("Todas");T("");Q("");O("Padrão");D("")}
+ function filtrar(c){C(c);L("Todas");T("");Q("");QT("");O("Padrão");D("")}
+ function buscarProduto(e){
+  e.preventDefault();const v=qTopo.trim();
+  filtrar("Destaques");T(v);QT(v);document.getElementById("vitrine").scrollIntoView();
+ }
  function buscar(e){
   e.preventDefault();const v=q.trim();
   if(/^(https?:|www\.)/i.test(v)){
@@ -64,6 +68,10 @@ export default function Home(){
  return <div id="rs">
  <header><nav className="wrap row spread">
  <a href="#" className="rs-logo" aria-label="RASSTRO • Início"/>
+ <form className="nav-search" onSubmit={buscarProduto} role="search">
+ <input aria-label="Buscar produtos" maxLength={160} value={qTopo} onChange={e=>QT(e.target.value)} placeholder="Buscar produtos..."/>
+ <button type="submit" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+ </form>
  <a className="wide" href="#vitrine" onClick={()=>filtrar("Destaques")}>Vitrine</a>
  <a className="wide" href="#vitrine" onClick={()=>filtrar("Destaques")}>Comparar preços</a>
  <button onClick={()=>mostrar(null)}>Meus alertas ({Object.keys(metas).length})</button>
@@ -71,7 +79,26 @@ export default function Home(){
  <a href="#salvos">Meus links ({links.length})</a></nav></header>
  <main>
  <div className="banner"><div className="wrap stage">
- <div className="headphones rs-art" aria-hidden="true"/>
+ <div className="brand-art" aria-hidden="true">
+ <span className="brand-word">RASSTRO</span>
+ <svg className="brand-trail" viewBox="0 0 520 140" fill="none">
+  <defs>
+   <linearGradient id="rsTrail" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stopColor="#073ff5" stopOpacity="0.1"/>
+    <stop offset="55%" stopColor="#073ff5" stopOpacity="0.9"/>
+    <stop offset="100%" stopColor="#b5ff16" stopOpacity="1"/>
+   </linearGradient>
+   <linearGradient id="rsFill" x1="0" y1="0" x2="0" y2="140" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stopColor="#073ff5" stopOpacity="0.28"/>
+    <stop offset="100%" stopColor="#073ff5" stopOpacity="0"/>
+   </linearGradient>
+  </defs>
+  <path d="M10 112 C90 108, 130 62, 205 68 C275 74, 315 26, 395 44 C445 55, 472 88, 504 82 L504 140 L10 140 Z" fill="url(#rsFill)"/>
+  <path d="M10 112 C90 108, 130 62, 205 68 C275 74, 315 26, 395 44 C445 55, 472 88, 504 82" stroke="url(#rsTrail)" strokeWidth="4" strokeLinecap="round"/>
+  <circle cx="504" cy="82" r="7" fill="#b5ff16"/>
+  <circle cx="504" cy="82" r="15" stroke="#b5ff16" strokeOpacity="0.35" strokeWidth="2"/>
+ </svg>
+</div>
  <div className="copy"><h1>Todo preço deixa<br/>um rastro<span className="lime">.</span></h1>
  <p>Compare lojas e descubra se vale comprar agora.</p>
  <form className="search" onSubmit={buscar}>
