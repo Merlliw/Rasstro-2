@@ -115,3 +115,14 @@
 #rs .store-cta{background:var(--blue);color:#fff}
 #rs .store-link{background:#eef2ff;color:#073ac6}
 #rs .store-cta:hover,#rs .store-link:hover{filter:brightness(.92)}
+/* Parallax suave dirigido pelo scroll + barra de progresso */
+#rs{--sy:0px;--sp:0}
+#rs .scroll-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--lime));transform-origin:left;transform:scaleX(var(--sp));pointer-events:none}
+#rs .logo-mark{transition:transform .25s ease}
+#rs.scrolled .logo-mark{transform:scale(.92)}
+#rs .copy{transform:translate3d(0,calc(var(--sy) * -.14),0);will-change:transform}
+#rs .glass{transform:translate3d(calc(var(--sy) * .06),calc(var(--sy) * -.24),0) rotate(calc(var(--sy) * .006deg));will-change:transform}
+#rs .hero-art{transform:translate3d(calc(var(--sy) * -.1),calc(-50% + var(--sy) * .18),0);will-change:transform}
+#rs.scrolled header{box-shadow:0 8px 28px rgba(0,0,0,.38)}
+@media(max-width:760px){#rs .copy{transform:translate3d(0,calc(var(--sy) * -.08),0)}}
+@media(prefers-reduced-motion:reduce){#rs .copy,#rs .glass,#rs .hero-art,#rs .logo-mark{transform:none!important}#rs .scroll-bar{display:none}}
