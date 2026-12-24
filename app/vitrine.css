@@ -108,3 +108,10 @@
  #rs .compare{padding:8px 6px;font-size:12px;border-radius:9px}
  #rs .actions button:last-child{padding:7px 9px;border-radius:9px}
 }
+/* Logo vetorial transparente + links Ir para a loja */
+#rs .logo-mark{display:inline-flex;align-items:center;gap:9px;color:#fff;font-weight:800;font-size:21px;letter-spacing:-.04em;text-decoration:none}
+#rs .logo-mark svg{flex-shrink:0}
+#rs .store-cta,#rs .store-link{font-size:13px;font-weight:700;padding:6px 12px;border-radius:9px;white-space:nowrap;text-decoration:none;transition:filter .16s}
+#rs .store-cta{background:var(--blue);color:#fff}
+#rs .store-link{background:#eef2ff;color:#073ac6}
+#rs .store-cta:hover,#rs .store-link:hover{filter:brightness(.92)}
