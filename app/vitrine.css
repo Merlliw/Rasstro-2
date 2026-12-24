@@ -126,3 +126,19 @@
 #rs.scrolled header{box-shadow:0 8px 28px rgba(0,0,0,.38)}
 @media(max-width:760px){#rs .copy{transform:translate3d(0,calc(var(--sy) * -.08),0)}}
 @media(prefers-reduced-motion:reduce){#rs .copy,#rs .glass,#rs .hero-art,#rs .logo-mark{transform:none!important}#rs .scroll-bar{display:none}}
+#rs .aviso{font-size:14px;line-height:1.5;color:#46536b;margin:10px 0 16px}
+#rs .magfoto{overflow:hidden}
+#rs .desenho{position:absolute;inset:0;display:block}
+#rs .desenho svg{transition:transform .22s}
+#rs .desenho:hover svg{transform:scale(1.05)}
+#rs .cards article{display:flex;flex-direction:column}
+#rs .cards .info{display:flex;flex-direction:column;flex:1;gap:5px}
+#rs .info small{color:#53627d}
+#rs .info small:first-child{color:#174bd9;font-weight:700}
+#rs .pix{margin-top:auto;padding-top:8px;font-size:13px}
+#rs .info .actions{margin-top:auto;padding-top:10px}
+#rs .info .pix+.actions{margin-top:0}
+#rs .magbuy{background:#073ff5;color:white;font-size:15px;font-weight:700;flex:1;text-align:center;border-radius:12px;padding:12px 3px;text-decoration:none}
+#rs .magbuy:hover{background:#0326a7}
+#rs .glass a{color:white;font-weight:700}
+@media(max-width:560px){#rs .magbuy{font-size:12px;padding:10px 2px}#rs .cards .info small{font-size:12px}#rs .info .actions{gap:3px}#rs .aviso{font-size:13px}}

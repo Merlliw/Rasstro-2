@@ -11,14 +11,19 @@ Sempre que alterar código neste repositório:
 ---
 
 ## Estado Atual dos Ambientes
-- **Produção (`www.rasstro.com.br`):** projeto Vercel `rasstro-2-ro2h` (`prj_M79i1J3vhsdWCN1UkOLyxsJx6uWl`), atualmente na base de `cadastro-por-link-v1` (commit `97b6ca1`: layout largo + favicon `app/icon.svg`).
-- **Prévia ativa (`busca-topo-v1`):** contém busca no topo, arte tipográfica `RASSTRO`, grade mobile 2 colunas, 8 produtos demonstrativos e refinamentos visuais — aguardando aprovação do usuário para subir para produção.
-- **Projeto duplicado na Vercel:** `rasstro-2` (`prj_HsOdaT6TZEvyD3EC4aneQNTBY8Oh`) — **mantido intacto por segurança**.
-- **Supabase:** `Merlliw's Project` (`dzmoxqprkfeneolzsdib`, Postgres 17). Tabelas `public.produtos` (8 rows, RLS on) e `public.historico_precos` (96 rows, RLS on). **Ainda não conectado na Vercel** (`envs` vazio; app usa dados demonstrativos/`localStorage`).
+- Produção de referência: www.rasstro.com.br, projeto rasstro-2-ro2h, base cd9554c.
+- Vitrine Magalu preparada para prévia e publicação autorizada. Conferir o deploy ativo na Vercel.
+- Histórico pessoal e metas permanecem locais. Sem sincronização automática de preços.
 
 ---
 
 ## Histórico
+
+### 2026-12-24 — GPT — branch `vitrine-magalu-24dez`
+- **Commit:** Vitrine Magalu com oito produtos da Lionellojas (base cd9554c).
+- **Arquivos:** app/page.js, app/vitrine.css, CHANGELOG_IA.md.
+- **Resumo:** links diretos da loja, Pix datado com expiração em Brasília, desenhos ilustrativos, aviso de comissão e suporte a links Magazine Você. Removidas ofertas e comparações fictícias. Atualizar dados e data juntos somente após nova consulta.
+- **Deploy:** preview primeiro, produção autorizada pelo usuário após verificação.
 
 ### 2026-12-24 — Antigravity — branch `busca-topo-v1`
 - **Commits:** `ac93824`, `a3954a9`, `0a8a16b`
