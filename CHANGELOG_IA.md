@@ -19,6 +19,14 @@ Sempre que alterar código neste repositório:
 
 ## Histórico
 
+### 2026-12-24 — Antigravity — branch `vitrine-magalu-24dez`
+- **Commits:** `44553ec`, `e0d2d58`
+- **Arquivos:** `app/page.js`, `app/vitrine.css`, `CHANGELOG_IA.md`
+- **Resumo:**
+  - Catálogo expandido de 8 para **23 produtos reais** coletados da vitrine pública `magazinevoce.com.br/magazinelionellojas/` (Tecnologia, Setup gamer, Casa e cozinha, Climatização e Beleza), mantendo Pix datado (`24/12/2026`), links Magazine Você e aviso de comissão.
+  - Desenhos SVG substituídos por **fotos reais** (`a-static.mlcdn.com.br`) através do componente `<FotoProduto p={p}/>` com `object-fit: contain` em fundo branco (`.magfoto-real`) e fallback automático para `<Arte p={p}/>` caso alguma imagem falhe.
+  - Adicionado filtro `Setup gamer` e atualizado o aviso para informar fotos obtidas em 24/12/2026.
+- **Deploy:** `preview` automático na Vercel (branch `vitrine-magalu-24dez`).
 ### 2026-12-24 — GPT — branch `vitrine-magalu-24dez`
 - **Commit:** Vitrine Magalu com oito produtos da Lionellojas (base cd9554c).
 - **Arquivos:** app/page.js, app/vitrine.css, CHANGELOG_IA.md.
