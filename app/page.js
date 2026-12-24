@@ -62,6 +62,24 @@ export default function Home(){
   els.forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight){el.classList.add("in")}else{obs.observe(el)}});
   return ()=>obs.disconnect();
  },[cat,loja,termo,ordem]);
+ useEffect(()=>{
+  const root=document.getElementById("rs");
+  if(!root)return;
+  let raf=0;
+  const apply=()=>{
+   raf=0;
+   const y=window.scrollY||0;
+   const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+   root.style.setProperty("--sy",Math.min(y,900)+"px");
+   root.style.setProperty("--sp",Math.min(1,y/max).toFixed(4));
+   root.classList.toggle("scrolled",y>36);
+  };
+  const onScroll=()=>{if(!raf)raf=requestAnimationFrame(apply)};
+  apply();
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",onScroll,{passive:true});
+  return ()=>{window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",onScroll);if(raf)cancelAnimationFrame(raf)};
+ },[]);
  function gravar(k,d,set){
   if(!ok)return false;
   try{localStorage.setItem(k,JSON.stringify(d));set(d);return true}
@@ -91,7 +109,7 @@ export default function Home(){
   }
  }
  return <div id="rs">
- <header><nav className="wrap row spread">
+ <header><div className="scroll-bar" aria-hidden="true"/><nav className="wrap row spread">
  <a href="#" className="logo-mark" aria-label="RASSTRO • Início"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#073ff5"/><path d="M9 22V10h7.2c3.2 0 5.3 1.7 5.3 4.5 0 2-1.1 3.5-3 4.1l3.5 3.4h-4.1l-3-3.1h-2.1V22H9zm3.8-6.4h3c1.3 0 2-.6 2-1.6s-.7-1.5-2-1.5h-3v3.1z" fill="#fff"/><circle cx="24" cy="22.5" r="2.6" fill="#b5ff16"/></svg><span>RASSTRO</span></a>
  <form className="nav-search" onSubmit={buscarProduto} role="search">
  <input aria-label="Buscar produtos" maxLength={160} value={qTopo} onChange={e=>QT(e.target.value)} placeholder="Buscar produtos..."/>
