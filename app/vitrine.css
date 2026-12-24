@@ -158,3 +158,20 @@
 #rs .g-dots button{width:6px;height:6px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.55)}
 #rs .g-dots button.on{background:var(--lime);width:14px}
 @media(max-width:760px){#rs .g-nav{opacity:.88;width:24px;height:24px;font-size:15px}}
+/* Login com Google + bloqueio de alertas + WhatsApp */
+#rs .btn-login{background:var(--lime)!important;color:#050810!important;border:0!important;font-weight:800}
+#rs .btn-login-dark{background:#0e1016;color:#fff;border:0;font-weight:700}
+#rs .btn-user{background:#182038!important;color:#fff!important;border-color:#334066!important;font-weight:600}
+#rs .auth-dialog{width:min(94%,420px)}
+#rs .auth-sub{color:#546077;margin:12px 0 18px;font-size:14px}
+#rs .google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid #d5dae4;background:#fff;color:#10121a;font-weight:700}
+#rs .google-btn:hover{background:#f5f7fb;filter:none}
+#rs .auth-sep{display:flex;align-items:center;gap:10px;color:#6c7791;font-size:12px;margin:16px 0}
+#rs .auth-sep::before,#rs .auth-sep::after{content:"";flex:1;height:1px;background:#e3e7f0}
+#rs .auth-email{display:flex;gap:8px}
+#rs .auth-email input{flex:1}
+#rs .whats-box{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;background:#f5f7fd;border:1px solid #dce3f5;border-radius:16px;padding:14px;margin:14px 0 18px}
+#rs .whats-field{display:flex;flex-direction:column;gap:4px;min-width:210px;flex:1}
+#rs .whats-field span{font-size:13px;font-weight:700;color:#18223d}
+#rs .whats-check{display:flex;align-items:center;gap:8px;font-size:13px;color:#4a5670;width:100%;cursor:pointer}
+#rs .whats-check input{width:16px;height:16px;padding:0;accent-color:var(--blue)}
