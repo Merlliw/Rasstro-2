@@ -20,6 +20,15 @@ Sempre que alterar código neste repositório:
 ## Histórico
 
 ### 2026-12-24 — Antigravity — branch `vitrine-magalu-24dez`
+- **Commits:** `e60011e`, `514fd9b`
+- **Arquivos:** `app/page.js`, `app/vitrine.css`, `CHANGELOG_IA.md`
+- **Resumo:**
+  - Todas as 23 imagens de produtos atualizadas de `/280x210/` (baixa resolução) para **`/800x560/`** (alta resolução, verificado HTTP 200 no CDN da Magalu).
+  - Componente `<FotoProduto p={p}/>` transformado em **galeria interativa** (`p.imgs[]`) com setas prev/next, indicadores em pontos e fallback para SVG se alguma foto falhar.
+  - Adicionadas **3 fotos reais de galeria** no Samsung Galaxy A07 como piloto; próximos passos incluem expandir galerias multi-foto nos demais produtos e adicionar +10–15 produtos por atualização.
+  - Arquitetura combinada para alertas: vitrine livre sem login; **Google Login via Supabase Auth** exigido apenas para salvar links / monitorar preços / receber notificações.
+- **Deploy:** `preview` na Vercel (branch `vitrine-magalu-24dez`).
+### 2026-12-24 — Antigravity — branch `vitrine-magalu-24dez`
 - **Commits:** `44553ec`, `e0d2d58`
 - **Arquivos:** `app/page.js`, `app/vitrine.css`, `CHANGELOG_IA.md`
 - **Resumo:**
