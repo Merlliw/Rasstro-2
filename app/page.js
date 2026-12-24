@@ -33,23 +33,23 @@ export default function Home(){
  useEffect(()=>{
   try{
    const read=(k,d)=>JSON.parse(localStorage.getItem(k)||d);
-   setLinks(read(chave,"[]").map(identificar).filter(Boolean));
+   setLinks(read(chave,localStorage.getItem("rasstro:links:v1")||"[]").map(restaurar).filter(Boolean));
    F(read("rs:fav","[]"));M(read("rs:metas","{}"));K(true);
   }catch{D("Não foi possível ler os dados deste navegador.")}
  },[]);
  function gravar(k,d,set){
   if(!ok)return false;
-  try{localStorage.setItem(k,JSON.stringify(k===chave?d.map(p=>p.url):d));set(d);return true}
+  try{localStorage.setItem(k,JSON.stringify(d));set(d);return true}
   catch{D("Sem acesso ao armazenamento do navegador.");return false}
  }
  function filtrar(c){C(c);L("Todas");T("");Q("");O("Padrão");D("")}
  function buscar(e){
   e.preventDefault();const v=q.trim();
   if(/^(https?:|www\.)/i.test(v)){
-   const item=identificar(v);
+   const item=restaurar(v);
    if(!item)return D("Use o endereço completo do produto, com https://. Abra links curtos na loja antes de copiar.");
    if(links.some(x=>x.chave===item.chave))return D("Esse produto já está nos seus links.");
-   if(gravar(chave,[item,...links],setLinks)){Q("");D("Link da "+item.loja+" salvo neste navegador. A consulta automática ainda não está ativa.")}
+   if(gravar(chave,[item,...links],setLinks)){Q("");D("Link salvo. Registre o preço em Meus links.");document.getElementById("salvos").scrollIntoView()}
   }else{filtrar("Destaques");T(v);Q(v);document.getElementById("vitrine").scrollIntoView()}
  }
  const mostrar=(p)=>{A(p);dialog.current.showModal()};
@@ -101,9 +101,8 @@ export default function Home(){
  <button aria-label={"Definir meta para "+p.nome} onClick={()=>mostrar(p)} style={{color:metas[p.nome]?"#073ff5":"inherit"}}><Sino/></button></div></div>
  </article>})}</div></section>
 <section className="sheet" id="salvos"><h3>Meus links ({links.length})</h3>
- <p>Cole o link completo de um produto na busca para salvá-lo neste navegador. A consulta automática de preços ainda está em desenvolvimento.</p>
- {links.map(p=><div key={p.chave} className="row spread line"><a style={{overflowWrap:"anywhere"}} href={p.url} target="_blank" rel="noopener noreferrer">{p.loja} · {p.id} ↗</a>
- <button onClick={()=>gravar(chave,links.filter(l=>l.chave!==p.chave),setLinks)}>Remover</button></div>)}
+ <p>Salve um link pela busca acima e registre o preço que viu na loja. Os dados ficam neste navegador e neste endereço. Sem consulta automática ou envio de notificações.</p>
+ {links.map(p=><Registro key={p.chave} item={p} salvar={novo=>gravar(chave,links.map(x=>x.chave===p.chave?novo:x),setLinks)} remover={()=>gravar(chave,links.filter(x=>x.chave!==p.chave),setLinks)}/>)}
  </section>
  <footer>RASSTRO · Versão de teste. Os gráficos mostram a variação simulada em 7 dias. Valores sem frete. Nenhum link de afiliado ativo.</footer>
  </div></main>
@@ -123,7 +122,7 @@ export default function Home(){
  <p><small>Metas de demonstração salvas neste navegador. Não enviamos notificações.</small></p>
  </dialog></div>
 }
-const chave = "rasstro:links:v1";
+const chave = "rasstro:links:v2";
 
 function identificar(valor) {
   let u;
@@ -149,3 +148,62 @@ function identificar(valor) {
   return { chave: loja + ":" + host.replace(/^(produto|m)\./,"") + ":" + id, loja, id, url: u.href };
 }
 
+
+function restaurar(valor){
+ const obj=typeof valor==="string"?{url:valor}:valor;
+ const link=identificar(obj?.url);
+ if(!link)return null;
+ return {...link,nome:typeof obj.nome==="string"?obj.nome:"",
+  alvo:Number.isSafeInteger(obj.alvo)&&obj.alvo>0?obj.alvo:null,
+  historico:Array.isArray(obj.historico)?obj.historico.filter(x=>Number.isSafeInteger(x?.centavos)&&x.centavos>0&&Number.isFinite(Date.parse(x.data))):[]};
+}
+
+function centavos(valor){
+ const s=valor.trim().replace(/^R\$\s*/i,"");
+ if(!s)return null;
+ if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(s)&&!/^\d+\.\d{1,2}$/.test(s))return NaN;
+ const n=Math.round(Number((/\.\d{1,2}$/.test(s)?s:s.replace(/\./g,"")).replace(",","."))*100);
+ return n>0&&Number.isSafeInteger(n)?n:NaN;
+}
+
+function Registro({item,salvar,remover}){
+ const [aviso,avisar]=useState("");
+ const [confirma,confirmar]=useState(false);
+ const h=item.historico, ultimo=h.at(-1)?.centavos, anterior=h.at(-2)?.centavos;
+ const dinheiro=n=>brl(n/100);
+ function registrar(e){
+  e.preventDefault();
+  const campos=e.currentTarget.elements;
+  const nome=campos.nome.value.trim(), alvo=centavos(campos.alvo.value), preco=centavos(campos.preco.value);
+  if(Number.isNaN(alvo)||Number.isNaN(preco))return avisar("Use valores positivos, como 149,90.");
+  const historico=preco?[...h,{centavos:preco,data:new Date().toISOString()}]:h;
+  if(!salvar({...item,nome,alvo,historico}))return avisar("Não foi possível salvar neste navegador.");
+  campos.preco.value="";
+  avisar(preco?"Preço registrado.":"Dados salvos.");
+ }
+ return <div className="line" style={{paddingBlock:22,overflowWrap:"anywhere"}}>
+  <div className="row spread">
+   <div><h3>{item.nome||item.loja+" · "+item.id}</h3>
+   <a style={{color:"#073ac6"}} href={item.url} target="_blank" rel="noopener noreferrer">Ver na {item.loja} ↗</a></div>
+   {ultimo&&<div><b className="value">{dinheiro(ultimo)}</b>
+    {anterior&&<div style={{color:ultimo<=anterior?"#076645":"#973e14"}}>{ultimo===anterior?"Sem mudança":(ultimo<anterior?"Caiu ":"Subiu ")+dinheiro(Math.abs(ultimo-anterior))}</div>}</div>}
+  </div>
+  {item.alvo&&<p>Meta de {dinheiro(item.alvo)} · <strong>{!ultimo?"Aguardando preço":ultimo<=item.alvo?"Meta atingida":"Faltam "+dinheiro(ultimo-item.alvo)+" de queda"}</strong></p>}
+  <form onSubmit={registrar} className="row" style={{alignItems:"end",marginBlock:16}}>
+   <label style={{flex:"2 1 200px",minWidth:0}}>Nome do produto<input style={{width:"100%",display:"block"}} name="nome" defaultValue={item.nome} placeholder="Ex. Fone sem fio" maxLength={100}/></label>
+   <label style={{flex:"1 1 155px",minWidth:0}}>Novo preço (R$)<input style={{width:"100%",display:"block"}} name="preco" inputMode="decimal" placeholder="149,90" maxLength={18}/></label>
+   <label style={{flex:"1 1 155px",minWidth:0}}>Meta opcional (R$)<input style={{width:"100%",display:"block"}} name="alvo" inputMode="decimal" placeholder="120,00" maxLength={18} defaultValue={item.alvo?(item.alvo/100).toFixed(2).replace(".",","):""}/></label>
+   <button className="cta">Salvar registro</button>
+  </form>
+  <div role="status">{aviso}</div>
+  {h.length>0&&<details style={{maxWidth:540,marginBlock:14}}>
+   <summary style={{cursor:"pointer"}}>Histórico manual ({h.length}) · Menor preço {dinheiro(h.reduce((min,x)=>Math.min(min,x.centavos),ultimo))}</summary>
+   {h.length>1&&<Grafico h={h.slice(-30).map(x=>x.centavos/100)} cor="#073ff5"/>}
+   {h.length>30&&<small>Gráfico dos últimos 30 registros.</small>}
+   <div style={{maxHeight:200,overflowY:"auto"}}>{[...h].reverse().map((x,i)=><div key={i} className="row spread line"><time dateTime={x.data}>{new Date(x.data).toLocaleString("pt-BR")}</time><strong>{dinheiro(x.centavos)}</strong></div>)}</div>
+  </details>}
+  {confirma?<div className="row">Remover o link e todo o histórico?
+   <button onClick={()=>confirmar(false)}>Cancelar</button><button onClick={remover}>Sim, remover</button></div>
+  :<button onClick={()=>confirmar(true)}>Remover link</button>}
+ </div>
+}
