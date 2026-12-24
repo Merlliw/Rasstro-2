@@ -9,11 +9,22 @@ const catalogo=[
  ["Galaxy S24 128 GB","Tecnologia","6.55%",[2649,2690,2499,2799],[2999,2890,2790,2850,2699,2599,2499]],
  ["Redmi Buds 5","Tecnologia","35.15%",[189,198,211,229],[239,224,235,210,219,205,189]],
  ["Air Fryer 4L","Casa e cozinha","63.7%",[369,399,389,349],[449,459,419,429,389,369,349]],
- ["Mouse Logitech G203","Setup gamer","92.3%",[119,99,129,139],[149,145,129,139,119,109,99]]
-].map(([nome,grupo,x,precos,h])=>{
+ ["Mouse Logitech G203","Setup gamer","92.3%",[119,99,129,139],[149,145,129,139,119,109,99]],
+ ["Teclado Mecânico RGB","Setup gamer",null,[179,159,199,189],[209,199,189,195,179,169,159],"#1a1046","#4f46e5","teclado"],
+ ["Smartwatch Amazfit Bip 5","Tecnologia",null,[319,329,289,339],[359,349,339,329,315,299,289],"#0b2447","#073ff5","relogio"],
+ ["Cafeteira Expresso Compact","Casa e cozinha",null,[449,479,459,419],[509,499,489,479,455,435,419],"#162a1d","#0b7a55","cafe"],
+ ["Cabo USB-C 2m 100W","Tecnologia",null,[49,59,64,69],[71,69,65,62,59,54,49],"#1f1730","#7c3aed","cabo"]
+].map(([nome,grupo,x,precos,h,c1,c2,icone])=>{
  const preco=Math.min(...precos);
- return {nome,grupo,x,precos,h,preco,loja:lojas[precos.indexOf(preco)],queda:Math.round(100*(1-preco/h[0]))};
+ return {nome,grupo,x,precos,h,c1,c2,icone,preco,loja:lojas[precos.indexOf(preco)],queda:Math.round(100*(1-preco/h[0]))};
 });
+function IconeProduto({tipo}){
+ const p={fill:"none",stroke:"currentColor",strokeWidth:"1.7",strokeLinecap:"round",strokeLinejoin:"round",className:"p-glyph","aria-hidden":"true"};
+ if(tipo==="teclado")return <svg {...p} viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>;
+ if(tipo==="relogio")return <svg {...p} viewBox="0 0 24 24"><rect x="6.5" y="6" width="11" height="12" rx="3"/><path d="M9 6V3.5h6V6M9 18v2.5h6V18M12 10v2.5l1.5 1"/></svg>;
+ if(tipo==="cafe")return <svg {...p} viewBox="0 0 24 24"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M8 5c0 1.2 1 1.2 1 2.4M12 4.5c0 1.2 1 1.2 1 2.4M4 21h14"/></svg>;
+ return <svg {...p} viewBox="0 0 24 24"><path d="M7 4v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4"/><path d="M12 11v9M9 20h6M9 4h6"/><rect x="8" y="3" width="8" height="3" rx="1"/></svg>;
+}
 function Grafico({h,w="100%",cor="#439d12"}){
  const min=Math.min(...h),max=Math.max(...h);
  const pts=h.map((v,i)=>[3+i*194/(h.length-1),54-48*(v-min)/(max-min||1)].join(",")).join(" ");
@@ -105,7 +116,7 @@ export default function Home(){
  <input aria-label="Produto ou link" maxLength={4096} value={q} onChange={e=>{Q(e.target.value);D("")}} placeholder="Busque um produto ou cole o link"/>
  <button className="cta" disabled={!ok&&/^https?:/i.test(q.trim())}>{/^(https?:|www\.)/i.test(q.trim())?"Salvar link":"Buscar"}</button>
  </form><div role="status" style={{marginTop:10}}>{msg}</div></div>
- <div className="glass"><strong>Histórico de preços</strong><Grafico h={catalogo[0].h} cor="#b5ff16"/><b className="lime">↓ 17%</b> em 7 dias<br/><span>Galaxy S24 · Exemplo</span></div>
+ <div className="glass"><strong><span className="dot-live" aria-hidden="true"/>Histórico de preços</strong><Grafico h={catalogo[0].h} cor="#b5ff16"/><b className="lime">↓ 17%</b> em 7 dias<br/><span>Galaxy S24 · Exemplo</span></div>
  </div></div>
  <div className="wrap">
  <section className="section" id="vitrine">
@@ -120,7 +131,8 @@ export default function Home(){
  <div className="cards">{lista.map(p=>{
  const f=fav.includes(p.nome);
  return <article key={p.nome}>
- <div className="photo rs-art" style={{"--x":p.x}}>
+ <div className={p.x?"photo rs-art":"photo photo-alt"} style={p.x?{"--x":p.x}:{"--c1":p.c1,"--c2":p.c2}}>
+ {!p.x&&<IconeProduto tipo={p.icone}/>}
  <span className="badge">−{p.queda}%</span><button className="heart" disabled={!ok} aria-pressed={f} aria-label={"Favoritar "+p.nome} onClick={()=>gravar("rs:fav",f?fav.filter(n=>n!==p.nome):[...fav,p.nome],F)}>{f?"♥":"♡"}</button></div>
  <div className="info"><h3>{p.nome}</h3><small>{p.loja}</small>
  <div className="row spread"><strong className="value">{brl(p.preco)}</strong><Grafico h={p.h} w="31%"/></div>
