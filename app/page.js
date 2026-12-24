@@ -36,6 +36,13 @@ function Sino(){
  return <svg width="19" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 10a7 7 0 0 1 14 0v4l2 4H3l2-4ZM10 21q2 2 4 0"/></svg>
 }
 function normal(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
+function linkLoja(loja,nome){
+ const q=encodeURIComponent(nome);
+ if(loja==="Mercado Livre")return "https://lista.mercadolivre.com.br/"+q;
+ if(loja==="Shopee")return "https://shopee.com.br/search?keyword="+q;
+ if(loja==="Amazon")return "https://www.amazon.com.br/s?k="+q;
+ return "https://www.magazineluiza.com.br/busca/"+q+"/";
+}
 export default function Home(){
  const [links,setLinks]=useState([]),[fav,F]=useState([]),[metas,M]=useState({});
  const [q,Q]=useState(""),[qTopo,QT]=useState(""),[termo,T]=useState(""),[cat,C]=useState("Destaques"),[loja,L]=useState("Todas"),[ordem,O]=useState("Padrão");
@@ -48,6 +55,13 @@ export default function Home(){
    F(read("rs:fav","[]"));M(read("rs:metas","{}"));K(true);
   }catch{D("Não foi possível ler os dados deste navegador.")}
  },[]);
+ useEffect(()=>{
+  const els=document.querySelectorAll("#rs .reveal");
+  if(!("IntersectionObserver" in window)){els.forEach(el=>el.classList.add("in"));return}
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");obs.unobserve(e.target)}})},{threshold:0.08,rootMargin:"0px 0px -24px 0px"});
+  els.forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight){el.classList.add("in")}else{obs.observe(el)}});
+  return ()=>obs.disconnect();
+ },[cat,loja,termo,ordem]);
  function gravar(k,d,set){
   if(!ok)return false;
   try{localStorage.setItem(k,JSON.stringify(d));set(d);return true}
@@ -78,7 +92,7 @@ export default function Home(){
  }
  return <div id="rs">
  <header><nav className="wrap row spread">
- <a href="#" className="rs-logo" aria-label="RASSTRO • Início"/>
+ <a href="#" className="logo-mark" aria-label="RASSTRO • Início"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#073ff5"/><path d="M9 22V10h7.2c3.2 0 5.3 1.7 5.3 4.5 0 2-1.1 3.5-3 4.1l3.5 3.4h-4.1l-3-3.1h-2.1V22H9zm3.8-6.4h3c1.3 0 2-.6 2-1.6s-.7-1.5-2-1.5h-3v3.1z" fill="#fff"/><circle cx="24" cy="22.5" r="2.6" fill="#b5ff16"/></svg><span>RASSTRO</span></a>
  <form className="nav-search" onSubmit={buscarProduto} role="search">
  <input aria-label="Buscar produtos" maxLength={160} value={qTopo} onChange={e=>QT(e.target.value)} placeholder="Buscar produtos..."/>
  <button type="submit" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -90,37 +104,37 @@ export default function Home(){
  <a href="#salvos">Meus links ({links.length})</a></nav></header>
  <main>
  <div className="banner"><div className="wrap stage">
- <div className="brand-art" aria-hidden="true">
- <span className="brand-word">RASSTRO</span>
- <svg className="brand-trail" viewBox="0 0 520 140" fill="none">
-  <defs>
-   <linearGradient id="rsTrail" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
-    <stop offset="0%" stopColor="#073ff5" stopOpacity="0.1"/>
-    <stop offset="55%" stopColor="#073ff5" stopOpacity="0.9"/>
-    <stop offset="100%" stopColor="#b5ff16" stopOpacity="1"/>
-   </linearGradient>
-   <linearGradient id="rsFill" x1="0" y1="0" x2="0" y2="140" gradientUnits="userSpaceOnUse">
-    <stop offset="0%" stopColor="#073ff5" stopOpacity="0.28"/>
-    <stop offset="100%" stopColor="#073ff5" stopOpacity="0"/>
-   </linearGradient>
-  </defs>
-  <path d="M10 112 C90 108, 130 62, 205 68 C275 74, 315 26, 395 44 C445 55, 472 88, 504 82 L504 140 L10 140 Z" fill="url(#rsFill)"/>
-  <path d="M10 112 C90 108, 130 62, 205 68 C275 74, 315 26, 395 44 C445 55, 472 88, 504 82" stroke="url(#rsTrail)" strokeWidth="4" strokeLinecap="round"/>
-  <circle cx="504" cy="82" r="7" fill="#b5ff16"/>
-  <circle cx="504" cy="82" r="15" stroke="#b5ff16" strokeOpacity="0.35" strokeWidth="2"/>
- </svg>
-</div>
- <div className="copy"><h1>Todo preço deixa<br/>um rastro<span className="lime">.</span></h1>
+ <svg className="hero-art" viewBox="0 0 640 360" fill="none" aria-hidden="true">
+ <defs>
+  <linearGradient id="haLine" x1="60" y1="260" x2="580" y2="90" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stopColor="#073ff5" stopOpacity="0"/>
+   <stop offset="50%" stopColor="#2f66ff" stopOpacity="0.85"/>
+   <stop offset="100%" stopColor="#b5ff16" stopOpacity="1"/>
+  </linearGradient>
+  <linearGradient id="haFill" x1="0" y1="100" x2="0" y2="350" gradientUnits="userSpaceOnUse">
+   <stop offset="0%" stopColor="#073ff5" stopOpacity="0.28"/>
+   <stop offset="100%" stopColor="#073ff5" stopOpacity="0"/>
+  </linearGradient>
+ </defs>
+ <circle cx="430" cy="185" r="150" stroke="#ffffff" strokeOpacity="0.06" strokeWidth="1"/>
+ <circle cx="430" cy="185" r="105" stroke="#073ff5" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="4 8"/>
+ <circle cx="430" cy="185" r="62" stroke="#b5ff16" strokeOpacity="0.18" strokeWidth="1"/>
+ <path d="M50 288 C145 278, 195 205, 285 215 C365 224, 415 112, 495 148 C535 166, 565 130, 592 108 L592 360 L50 360 Z" fill="url(#haFill)"/>
+ <path d="M50 288 C145 278, 195 205, 285 215 C365 224, 415 112, 495 148 C535 166, 565 130, 592 108" stroke="url(#haLine)" strokeWidth="3.5" strokeLinecap="round"/>
+ <circle className="pulse-dot" cx="592" cy="108" r="14" stroke="#b5ff16" strokeOpacity="0.45" strokeWidth="2"/>
+ <circle cx="592" cy="108" r="5.5" fill="#b5ff16"/>
+</svg>
+ <div className="copy hero-in"><h1>Todo preço deixa<br/>um rastro<span className="lime">.</span></h1>
  <p>Compare lojas e descubra se vale comprar agora.</p>
  <form className="search" onSubmit={buscar}>
  <input aria-label="Produto ou link" maxLength={4096} value={q} onChange={e=>{Q(e.target.value);D("")}} placeholder="Busque um produto ou cole o link"/>
  <button className="cta" disabled={!ok&&/^https?:/i.test(q.trim())}>{/^(https?:|www\.)/i.test(q.trim())?"Salvar link":"Buscar"}</button>
  </form><div role="status" style={{marginTop:10}}>{msg}</div></div>
- <div className="glass"><strong><span className="dot-live" aria-hidden="true"/>Histórico de preços</strong><Grafico h={catalogo[0].h} cor="#b5ff16"/><b className="lime">↓ 17%</b> em 7 dias<br/><span>Galaxy S24 · Exemplo</span></div>
+ <div className="glass hero-in" style={{animationDelay:"120ms"}}><strong><span className="dot-live" aria-hidden="true"/>Histórico de preços</strong><Grafico h={catalogo[0].h} cor="#b5ff16"/><b className="lime">↓ 17%</b> em 7 dias<br/><span>Galaxy S24 · Exemplo</span></div>
  </div></div>
  <div className="wrap">
  <section className="section" id="vitrine">
- <div className="row spread"><h2>Vitrine RASSTRO</h2><span className="tag">Demonstração · preços fictícios</span></div>
+ <div className="row spread reveal"><h2>Vitrine RASSTRO</h2><span className="tag">Demonstração · preços fictícios</span></div>
  <div className="row controls">
  {["Destaques","Até R$ 100","Setup gamer","Casa e cozinha","Tecnologia","Favoritos"].map(c=><button key={c} className={cat===c?"on":""} aria-pressed={cat===c} onClick={()=>filtrar(c)}>{c}</button>)}
  <select aria-label="Loja com menor preço" value={loja} onChange={e=>L(e.target.value)}><option value="Todas">Todas as lojas</option>{lojas.map(l=><option key={l}>{l}</option>)}</select>
@@ -128,9 +142,9 @@ export default function Home(){
  </div>
  {termo&&<p>Busca por “{termo}”</p>}
  {!lista.length&&<p>Nenhum produto nesta seleção. <button onClick={()=>filtrar("Destaques")}>Mostrar todos</button></p>}
- <div className="cards">{lista.map(p=>{
+ <div className="cards">{lista.map((p,idx)=>{
  const f=fav.includes(p.nome);
- return <article key={p.nome}>
+ return <article key={p.nome} className="reveal" style={{"--d":Math.min(idx*55,330)+"ms"}}>
  <div className={p.x?"photo rs-art":"photo photo-alt"} style={p.x?{"--x":p.x}:{"--c1":p.c1,"--c2":p.c2}}>
  {!p.x&&<IconeProduto tipo={p.icone}/>}
  <span className="badge">−{p.queda}%</span><button className="heart" disabled={!ok} aria-pressed={f} aria-label={"Favoritar "+p.nome} onClick={()=>gravar("rs:fav",f?fav.filter(n=>n!==p.nome):[...fav,p.nome],F)}>{f?"♥":"♡"}</button></div>
@@ -139,7 +153,7 @@ export default function Home(){
  <div className="row actions"><button className="compare" onClick={()=>mostrar(p)}>Comparar preços</button>
  <button aria-label={"Definir meta para "+p.nome} onClick={()=>mostrar(p)} style={{color:metas[p.nome]?"#073ff5":"inherit"}}><Sino/></button></div></div>
  </article>})}</div></section>
-<section className="sheet" id="salvos"><h3>Meus links ({links.length})</h3>
+<section className="sheet reveal" id="salvos"><h3>Meus links ({links.length})</h3>
  <p>Salve um link pela busca acima e registre o preço que viu na loja. Os dados ficam neste navegador e neste endereço. Sem consulta automática ou envio de notificações.</p>
  {links.map(p=><Registro key={p.chave} item={p} salvar={novo=>gravar(chave,links.map(x=>x.chave===p.chave?novo:x),setLinks)} remover={()=>gravar(chave,links.filter(x=>x.chave!==p.chave),setLinks)}/>)}
  </section>
@@ -150,7 +164,7 @@ export default function Home(){
  {ativo?<div key={ativo.nome}><h3 style={{marginTop:16}}>{ativo.nome}</h3>
  <small>Simulação · 7 dias · sem frete</small><Grafico h={ativo.h} cor="#1246f3"/>
  <div className="row spread"><small>Há 7 dias · {brl(ativo.h[0])}</small><small>Hoje · {brl(ativo.preco)}</small></div>
- {lojas.map((l,i)=>[l,ativo.precos[i]]).sort((a,b)=>a[1]-b[1]).map(([l,v])=><div key={l} className="row spread line"><span>{l}{v===ativo.preco?" · Menor preço":""}</span><strong>{brl(v)}</strong></div>)}
+ {lojas.map((l,i)=>[l,ativo.precos[i]]).sort((a,b)=>a[1]-b[1]).map(([l,v])=><div key={l} className="row spread line"><div><span>{l}{v===ativo.preco?" · Menor preço":""}</span></div><div className="row" style={{gap:10}}><strong>{brl(v)}</strong><a className={v===ativo.preco?"store-cta":"store-link"} href={linkLoja(l,ativo.nome)} target="_blank" rel="noopener noreferrer">Ir para a loja ↗</a></div></div>)}
  <form onSubmit={meta}><p><label htmlFor="meta">Preço desejado em reais</label></p>
  <div className="row"><input id="meta" name="meta" type="number" step="0.01" min="0.01" defaultValue={metas[ativo.nome]??ativo.preco} required style={{width:145}}/>
  <button className="cta" disabled={!ok}>Salvar meta</button></div></form></div>
