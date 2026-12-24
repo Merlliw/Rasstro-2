@@ -20,6 +20,19 @@ Sempre que alterar código neste repositório:
 ## Histórico
 
 ### 2026-12-24 — Antigravity — branch `vitrine-magalu-24dez`
+- **Commits:** `a457e18`, `dd2d0a6`, `0963125`, `de342a5`
+- **Arquivos:** `package.json`, `lib/supabase.js`, `app/page.js`, `app/vitrine.css`, `CHANGELOG_IA.md`
+- **Infraestrutura (Supabase + Vercel):**
+  - Migration aplicada em `dzmoxqprkfeneolzsdib`: criadas `public.perfis_alerta` e `public.links_monitorados` com RLS estrito (`auth.uid() = user_id`).
+  - Variáveis `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` configuradas na Vercel (`rasstro-2-ro2h`).
+- **Alterações no app:**
+  - Vitrine continua **100% aberta** sem login.
+  - Adicionado botão **"Entrar"** no topo e modal com **"Continuar com Google"** (Supabase Auth OAuth) + opção **link mágico por e-mail**.
+  - **Bloqueio de monitoramento:** colar link para monitorar ou clicar em metas/sino exige login.
+  - Adicionada caixa de **WhatsApp opcional** com opt-in na seção *Meus links e alertas* (salva em `public.perfis_alerta`).
+- **Pendência manual:** habilitar o provedor **Google** no painel Auth do Supabase (Client ID + Secret do Google Cloud Console, callback `https://dzmoxqprkfeneolzsdib.supabase.co/auth/v1/callback`).
+- **Deploy:** `preview` automático na Vercel (`vitrine-magalu-24dez`).
+### 2026-12-24 — Antigravity — branch `vitrine-magalu-24dez`
 - **Commits:** `e60011e`, `514fd9b`
 - **Arquivos:** `app/page.js`, `app/vitrine.css`, `CHANGELOG_IA.md`
 - **Resumo:**
