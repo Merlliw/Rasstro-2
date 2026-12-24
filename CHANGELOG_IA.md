@@ -21,6 +21,16 @@ Sempre que alterar código neste repositório:
 ## Histórico
 
 ### 2026-12-24 — Antigravity — branch `busca-topo-v1`
+- **Commits:** `ac93824`, `a3954a9`, `0a8a16b`
+- **Arquivos:** `app/vitrine.css`, `app/page.js`, `CHANGELOG_IA.md`
+- **Alterações:**
+  - Removida a caixa preta do cabeçalho/logotipo: `#rs header` voltou a `#040508` sólido e a logo PNG com fundo preto foi substituída por logo vetorial **100% transparente** (`.logo-mark`: ícone R azul/limão + texto `RASSTRO`).
+  - Removido o texto gigante `RASSTRO` do fundo do banner e substituído por **arte abstrata sutil** (`.hero-art`: anéis concêntricos + onda de rastro azul/verde-limão com ponto pulsante).
+  - Corrigido o bug do **duplo contorno na barra de busca**: removido `outline` interno do `<input>` em `.nav-search` e `.search`; agora o foco aparece apenas como um brilho limpo no contorno externo (`:focus-within`).
+  - Adicionadas **animações suaves ao rolar a página** via `IntersectionObserver` (`.reveal` com stagger nos cards + `.hero-in` no banner + respeito a `prefers-reduced-motion`).
+  - Adicionado botão **"Ir para a loja ↗"** em cada loja dentro do modal *Comparar preços* (com destaque azul no menor preço), apontando para a busca oficial de cada marketplace.
+- **Status:** `preview`.
+### 2026-12-24 — Antigravity — branch `busca-topo-v1`
 - **Commits:** `444d8d9`, `b899355`
 - **Arquivos:** `app/vitrine.css`, `app/page.js`, `CHANGELOG_IA.md`
 - **Alterações:**
