@@ -20,6 +20,15 @@ Sempre que alterar código neste repositório:
 
 ## Histórico
 
+### 2026-12-24 — Antigravity — branch `busca-topo-v1` → **production**
+- **Commits:** `eacd17d`, `cd9554c`
+- **Arquivos:** `app/page.js`, `app/vitrine.css`, `CHANGELOG_IA.md`
+- **Alterações:**
+  - Adicionado parallax interativo dirigido pelo scroll (`--sy` / `--sp` via `requestAnimationFrame`): título `.copy`, card de vidro `.glass` (com leve rotação) e arte `.hero-art` se movem em velocidades diferentes conforme o usuário rola a página.
+  - Adicionada barra de progresso luminosa azul-limão (`.scroll-bar`) no topo do cabeçalho e redução sutil da logo ao rolar (`.scrolled .logo-mark`).
+  - Desativada a proteção SSO (`ssoProtection: null`) no projeto `rasstro-2-ro2h` para que prévias abram apenas com o link, sem exigir login na Vercel.
+  - Publicado em **produção** no domínio oficial `www.rasstro.com.br` a pedido explícito do usuário.
+- **Status:** `production`.
 ### 2026-12-24 — Antigravity — branch `busca-topo-v1`
 - **Commits:** `ac93824`, `a3954a9`, `0a8a16b`
 - **Arquivos:** `app/vitrine.css`, `app/page.js`, `CHANGELOG_IA.md`
