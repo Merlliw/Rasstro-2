@@ -99,7 +99,9 @@ const catalogo = [
   ["Xiaomi POCO X7 Pro","5G · 256 GB · Preto","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/smartphone-xiaomi-poco-x7-pro-5g-8gb-ram-256gb-rom-dual-sim-tela-6-67-black-preto/p/je600bb793/te/pc7p/",["https://a-static.mlcdn.com.br/800x560/smartphone-xiaomi-poco-x7-pro-5g-8gb-ram-256gb-rom-dual-sim-tela-6-67-black-preto/compustar/93f5175c130c11f1bf2942010a480d0c/774be738c6cbfe22bd60fde5bea8b7c9.jpeg","https://a-static.mlcdn.com.br/800x560/smartphone-xiaomi-poco-x7-pro-5g-8gb-ram-256gb-rom-dual-sim-tela-6-67-black-preto/compustar/93f5175c130c11f1bf2942010a480d0c/bb2a55137d8e203d85079a4ed584fd67.jpeg","https://a-static.mlcdn.com.br/800x560/smartphone-xiaomi-poco-x7-pro-5g-8gb-ram-256gb-rom-dual-sim-tela-6-67-black-preto/compustar/93f5175c130c11f1bf2942010a480d0c/aedb315fe04e9da12fe0cadd064c2c1c.jpeg"]],
   ["Ar portátil Philco PAC12QN","12.000 BTUs · Quente e frio","Climatização",null,"ar","#86cfff","https://www.magazinevoce.com.br/magazinelionellojas/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/p/ek7bg7j8k0/ar/arpr/",["https://a-static.mlcdn.com.br/800x560/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/fidcomex/phpac12qn2br/05199965dfc10071f8d145ee3ffb2822.jpeg","https://a-static.mlcdn.com.br/800x560/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/fidcomex/phpac12qn2br/ea5e538c9a5bf5429e241d949a862824.jpeg","https://a-static.mlcdn.com.br/800x560/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/fidcomex/phpac12qn2br/4ed97a1b65815df4460a5417e773e023.jpeg"]],
   ["Apple iPhone 17 · Sálvia","256 GB · 5G","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/apple-iphone-17-256gb-salvia-63-48mp-ios-5g/p/241267200/te/ip17/",["https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-salvia-63-48mp-ios-5g/magazineluiza/241267200/7f9238f51143ac79b63a192931aade8f.jpg","https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-salvia-63-48mp-ios-5g/magazineluiza/241267200/02cf5f9f847ff8548e7572cddc1132dd.jpg","https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-salvia-63-48mp-ios-5g/magazineluiza/241267200/1a6cab20f6da6979d7c1d89cc6a4a0be.jpg"]],
-  ["Apple iPhone 17 · Lavanda","256 GB · 5G","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/p/241267500/te/ip17/",["https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/magazineluiza/241267500/fc98a757f5cc9e01884cb39c48f64be0.jpg","https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/magazineluiza/241267500/a4acdce9a5d22e04364dfa2801ddaaf8.jpg","https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/magazineluiza/241267500/1a6cab20f6da6979d7c1d89cc6a4a0be.jpg"]]
+  ["Apple iPhone 17 · Lavanda","256 GB · 5G","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/p/241267500/te/ip17/",["https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/magazineluiza/241267500/fc98a757f5cc9e01884cb39c48f64be0.jpg","https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/magazineluiza/241267500/a4acdce9a5d22e04364dfa2801ddaaf8.jpg","https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/magazineluiza/241267500/1a6cab20f6da6979d7c1d89cc6a4a0be.jpg"]],
+  ["Ventilador Arno Xtreme Force 2 em 1","40 cm · Preto e azul","Climatização",null,"ventilador","#64e0ff","https://www.magazinevoce.com.br/magazinelionellojas/ventilador-2-em-1-desmontavel-40-cm-arno-xtreme-force-breeze-preto-com-azul/p/gjb27015hj/ar/arvc/",["https://a-static.mlcdn.com.br/800x560/ventilador-2-em-1-desmontavel-40-cm-arno-xtreme-force-breeze-preto-com-azul/centerkennedycomercioltda/129193p/f0734eea58bc245210b1338abfce4693.jpg","https://a-static.mlcdn.com.br/800x560/ventilador-2-em-1-desmontavel-40-cm-arno-xtreme-force-breeze-preto-com-azul/centerkennedycomercioltda/129193p/5f6a646968292b382b88967c7b5e8a3d.jpg","https://a-static.mlcdn.com.br/800x560/ventilador-2-em-1-desmontavel-40-cm-arno-xtreme-force-breeze-preto-com-azul/centerkennedycomercioltda/129193p/f2794d43ce2785f2842eb45dbc163ea2.jpg"]],
+  ["Motorola Moto G35 · Grafite","128 GB · 5G","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/smartphone-motorola-moto-g35-128gb-grafite-5g-4gb-ram-8gb-ram-boost-67-cam-dupla-selfie-16mp/p/238760600/te/mg35/",["https://a-static.mlcdn.com.br/800x560/smartphone-motorola-moto-g35-128gb-grafite-5g-4gb-ram-8gb-ram-boost-67-cam-dupla-selfie-16mp/magazineluiza/238760600/ba12f37080f56d50af4da6142cc84757.jpg","https://a-static.mlcdn.com.br/800x560/smartphone-motorola-moto-g35-128gb-grafite-5g-4gb-ram-8gb-ram-boost-67-cam-dupla-selfie-16mp/magazineluiza/238760600/2e8ae4ddd798d9b85fdb3abacc9adb31.jpg"]]
 ].map(([nome,detalhe,grupo,preco,tipo,cor,url,img])=>({nome,detalhe,grupo,preco,tipo,cor,url,imgs:Array.isArray(img)?img:img?[img]:[],loja:"Magalu"}));
 
 function ImagemMagalu({url,nome,ampliada=false,indisponivel}){
@@ -111,6 +113,61 @@ function ImagemMagalu({url,nome,ampliada=false,indisponivel}){
  ];
  return <img src={fontes[tentativa]} alt={nome} loading={ampliada?"eager":"lazy"} decoding="async"
   onError={()=>{if(tentativa+1<fontes.length)proxima(t=>t+1);else indisponivel()}}/>;
+}
+function dadosMeta(valor){
+ if(typeof valor==="number")return {alvo:valor,original:null};
+ return {alvo:valor?.alvo??null,original:valor?.original??null};
+}
+function precoInicial(metaSalva,produto,vigente){
+ if(metaSalva!=null)return dadosMeta(metaSalva).original;
+ return vigente?produto.preco:null;
+}
+function converterMeta(alvo,original){
+ const desejado=centavos(alvo),base=centavos(original);
+ if(!desejado||Number.isNaN(base))return null;
+ return {alvo:desejado/100,original:base===null?null:base/100};
+}
+function valorCampo(n){
+ return n==null?"":n.toFixed(2).replace(".",",");
+}
+function MiniaturaMeta({p}){
+ const [i,avancar]=useState(0);
+ return <a className="meta-foto" aria-label={"Ver "+p.nome+" na Magalu"} href={p.url} target="_blank" rel="sponsored noopener">
+ {p.imgs[i]?<ImagemMagalu key={p.imgs[i]} url={p.imgs[i]} nome={p.nome} indisponivel={()=>avancar(v=>v+1)}/>:<Arte p={p}/>}
+ </a>
+}
+function FormularioMeta({p,salva,vigente,gravarMeta,voltar}){
+ const [erro,mensagem]=useState("");
+ const original=precoInicial(salva,p,vigente);
+ function salvar(e){
+  e.preventDefault();
+  const campos=e.currentTarget.elements;
+  const valores=converterMeta(campos.alvo.value,campos.original.value);
+  if(!valores)return mensagem("Use preços maiores que zero, como 149,90. O preço original pode ficar em branco.");
+  if(!gravarMeta(valores))mensagem("Não foi possível salvar neste navegador.");
+ }
+ return <form onSubmit={salvar} className="meta-form">
+  <div className="meta-item"><MiniaturaMeta p={p}/><div><h3>{p.nome}</h3><small>{p.detalhe}</small><br/><a href={p.url} target="_blank" rel="sponsored noopener">Consultar na Magalu ↗</a></div></div>
+  <label>Preço original (R$)<input name="original" inputMode="decimal" maxLength={18} placeholder="Opcional" defaultValue={valorCampo(original)}/></label>
+  <small>{original==null?"Se souber, informe quanto o produto custava quando você definiu a meta.":"O preço original é sua referência e não muda com a loja."}</small>
+  <label>Minha meta (R$)<input name="alvo" inputMode="decimal" required maxLength={18} placeholder="Ex. 149,90" defaultValue={valorCampo(dadosMeta(salva).alvo)}/></label>
+  {erro&&<p role="alert">{erro}</p>}
+  <div className="row"><button className="cta" type="submit">Salvar meta</button><button type="button" onClick={voltar}>Voltar</button></div>
+ </form>
+}
+function ItemMeta({p,salva,vigente,editar,remover}){
+ const {alvo,original}=dadosMeta(salva);
+ return <div className="meta-item line">
+  <MiniaturaMeta p={p}/><div>
+  <strong>{p.nome}</strong>
+  <div className="meta-valores">
+   <span>Preço original<b>{original!=null?brl(original):"Não registrado"}</b></span>
+   <span>Minha meta<b>{brl(alvo)}</b></span>
+  </div>
+  {vigente&&p.preco!=null&&<small>Preço consultado no Pix · {brl(p.preco)}{p.preco<=alvo?" · Meta atingida":""}</small>}
+  <div className="meta-acoes"><button onClick={editar} aria-label={"Editar meta de "+p.nome}>Editar</button><button onClick={remover} aria-label={"Remover meta de "+p.nome}>Remover</button></div>
+  </div>
+ </div>
 }
 function FotoProduto({p}){
  const modal=useRef(null);
@@ -307,10 +364,9 @@ export default function Home(){
  const lista=catalogo.filter(p=>(cat==="Destaques"||(cat==="Favoritos"&&fav.includes(p.nome))||(cat==="Até R$ 100"&&(!vigente||(p.preco!=null&&p.preco<=100)))||cat===p.grupo)
  &&(loja==="Todas"||p.loja===loja)&&corresponde(p,termo))
  .sort((a,b)=>ordem==="Nome"?a.nome.localeCompare(b.nome,"pt-BR"):vigente&&ordem==="Menor preço"?(a.preco??Infinity)-(b.preco??Infinity):0);
- function meta(e){
-  e.preventDefault();if(gravar(metasKey,{...metas,[ativo.nome]:Number(e.currentTarget.elements.meta.value)},M)){
-   dialog.current.close();mostrar(null)
-  }
+ function salvarMeta(valores){
+  if(!gravar(metasKey,{...metas,[ativo.nome]:valores},M))return false;
+  A(null);return true;
  }
  return <div id="rs">
  <header><div className="scroll-bar" aria-hidden="true"/><nav className="wrap row spread">
@@ -394,18 +450,12 @@ export default function Home(){
  </section>
  <footer>RASSTRO · Compra, pagamento e entrega pela loja de destino. Podemos receber comissão pelas compras feitas pelos links. {vigente?"Preços no Pix consultados em 24/12/2026, sem frete. ":""}Confira preço e disponibilidade na loja.</footer>
  </div></main>
- <dialog ref={dialog} aria-label="Metas de preço">
+ <dialog ref={dialog} className="metas-painel" aria-label="Metas de preço">
  <div className="row spread"><strong>{ativo?"Definir meta":"Minhas metas"}</strong><button onClick={()=>dialog.current.close()}>Fechar ×</button></div>
  {user&&<div className="rs-remind">{preferencia?"Preferência de WhatsApp salva. O envio ainda não está ativo.":"Salve sua meta mesmo sem WhatsApp. Para futuros avisos, cadastre o número e autorize o envio."}<br/><button onClick={()=>abrirConta(true)}>{preferencia?"Editar WhatsApp":"Configurar WhatsApp (opcional)"}</button></div>}
- {ativo?<div key={ativo.nome}><h3 style={{marginTop:16}}>{ativo.nome}</h3>
- <a className="store-cta" href={ativo.url} target="_blank" rel="sponsored noopener">Ver no Magalu ↗</a>
- <form onSubmit={meta}><p><label htmlFor="meta">Preço desejado em reais</label></p>
- <div className="row"><input id="meta" name="meta" type="number" step="0.01" min="0.01" defaultValue={metas[ativo.nome]??(vigente?(ativo.preco??""):"")} required style={{width:145}}/>
- <button className="cta" disabled={!ok}>Salvar meta</button></div></form></div>
+ {ativo?<FormularioMeta key={ativo.nome} p={ativo} salva={metas[ativo.nome]} vigente={vigente} gravarMeta={salvarMeta} voltar={()=>A(null)}/>
  :<div>{!Object.keys(metas).length&&<p>Use o sino de um produto para definir uma meta.</p>}
- {catalogo.filter(p=>metas[p.nome]).map(p=><div key={p.nome} className="line"><strong>{p.nome}</strong>
- <p>Meta de {brl(metas[p.nome])}{vigente&&p.preco!=null?(p.preco<=metas[p.nome]?" · Preço consultado dentro da meta":" · Preço consultado acima da meta"):""}</p>
- <button onClick={()=>A(p)}>Editar</button> <button onClick={()=>{const nova={...metas};delete nova[p.nome];gravar(metasKey,nova,M)}}>Remover</button></div>)}</div>}
+ {catalogo.filter(p=>metas[p.nome]).map(p=><ItemMeta key={p.nome} p={p} salva={metas[p.nome]} vigente={vigente} editar={()=>A(p)} remover={()=>{const nova={...metas};delete nova[p.nome];gravar(metasKey,nova,M)}}/>)}</div>}
  <p><small>Metas salvas neste navegador. Não enviamos notificações.</small></p>
  </dialog>
  <dialog ref={authDialog} className="auth-dialog" aria-label="Entrar na RASSTRO">
