@@ -94,7 +94,10 @@ const catalogo = [
   ["Philips TAT1209","Bluetooth · Preto","Tecnologia",null,"fone","#e6eaff","https://www.magazinevoce.com.br/magazinelionellojas/fone-de-ouvido-bluetooth-philips-tat1209bk-00-tws-preto/p/ha70hh29a4/ea/fobt/"],
   ["Ventilador Arno Xtreme Force","Parede · 40 cm","Climatização",null,"ventilador","#64e0ff","https://www.magazinevoce.com.br/magazinelionellojas/ventilador-de-parede-arno-vb4p-xtreme-force-breeze-40cm/p/hb97j4d574/ar/arvp/"],
   ["Grill Britânia Press","BGR27I · 850 W","Casa e cozinha",null,"grill","#ff9966","https://www.magazinevoce.com.br/magazinelionellojas/sanduicheira-grill-britania-press-bgr27i-850w-preto-inox-110v/p/dj296f4232/ep/epgr/"],
-  ["Escova Mondial by Juliette","Golden Rose · 1200 W","Beleza",null,"escova","#ff92bc","https://www.magazinevoce.com.br/magazinelionellojas/escova-secadora-by-juliette-mondial-golden-rose-1200w-bivolt-es-ju-01/p/jf6kb4hca7/pf/esse/"]
+  ["Escova Mondial by Juliette","Golden Rose · 1200 W","Beleza",null,"escova","#ff92bc","https://www.magazinevoce.com.br/magazinelionellojas/escova-secadora-by-juliette-mondial-golden-rose-1200w-bivolt-es-ju-01/p/jf6kb4hca7/pf/esse/"],
+  ["Xiaomi Redmi Note 14","256 GB · 8 GB RAM","Tecnologia",null,"celular","#68d9aa","https://www.magazinevoce.com.br/magazinelionellojas/xiaomi-redmi-note-14-256gb-8gb-camera-108mp-20mp-tela-6-67-amoled-120hz-fhd-plus-dual-sim-chip-ip54/p/cg0e0210jb/te/rn14/"],
+  ["Xiaomi POCO X7 Pro","5G · 256 GB · Preto","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/smartphone-xiaomi-poco-x7-pro-5g-8gb-ram-256gb-rom-dual-sim-tela-6-67-black-preto/p/je600bb793/te/pc7p/"],
+  ["Ar portátil Philco PAC12QN","12.000 BTUs · Quente e frio","Climatização",null,"ar","#86cfff","https://www.magazinevoce.com.br/magazinelionellojas/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/p/ek7bg7j8k0/ar/arpr/"]
 ].map(([nome,detalhe,grupo,preco,tipo,cor,url,img])=>({nome,detalhe,grupo,preco,tipo,cor,url,imgs:Array.isArray(img)?img:img?[img]:[],loja:"Magalu"}));
 
 function FotoProduto({p}){

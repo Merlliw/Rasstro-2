@@ -76,7 +76,7 @@ export default function Conta({user,painel,trocar,onPreferencia}){
  }
  return <>
  <button type="button" className="btn-user rs-trigger" aria-label={"Minha conta, "+perfil.nome} aria-haspopup="dialog" onClick={()=>painel.current?.showModal()}>
- <Avatar {...perfil}/><span>{perfil.nome.split(" ")[0]}</span><span aria-hidden="true">⌄</span></button>
+ <Avatar {...perfil}/><span>{perfil.nome.split(" ")[0]}</span></button>
  <dialog ref={painel} aria-label="Minha conta" className="rs-drawer" onClose={()=>{D(perfil);M("")}} onCancel={e=>{if(ocupado)e.preventDefault()}}>
  <div className="rs-inner">
  <div className="rs-title"><strong>Minha conta</strong><button type="button" aria-label="Fechar conta" disabled={ocupado} onClick={()=>painel.current.close()}>×</button></div>

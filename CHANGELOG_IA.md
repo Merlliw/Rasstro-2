@@ -20,6 +20,12 @@ Sempre que alterar código neste repositório:
 ## Histórico
 
 ### 2026-12-24 — GPT — vitrine-magalu-24dez
+- **Commit** Perfil sem seta e três itens adicionais, base 4a040c0.
+- **Arquivos** app/Conta.js, app/page.js, CHANGELOG_IA.md.
+- **Resumo** Nome e avatar continuam abrindo o menu. Adicionados Redmi Note 14, POCO X7 Pro e Philco PAC12QN sem preços presumidos. Conferir atribuição de comissão na loja.
+- **Deploy** Prévia e produção após validação.
+
+### 2026-12-24 — GPT — vitrine-magalu-24dez
 - **Commit** Conta lateral, preferências e busca na Lionellojas (base 0dd1a5c).
 - **Arquivos** app/page.js, app/Conta.js, app/conta.css, CHANGELOG_IA.md e migrações de perfil.
 - **Resumo** Perfil com foto e telefone opcional, consentimento, troca de sessão, separação de dados locais por conta. 67 itens, 24 novos com base em páginas Magalu, sem preço presumido. Busca complementar e listas de vendas externas. Validar o ranking e a atribuição das vendas no painel. Em futuras atualizações, incluir produtos verificados sem duplicar códigos.
