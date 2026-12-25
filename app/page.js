@@ -2,11 +2,31 @@
 import {useEffect,useState,useRef} from "react";
 import {brl} from "../data/produtos";
 import {getSupabase} from "../lib/supabase";
+import Conta from "./Conta";
 import "./arte.css";
 import "./vitrine.css";
 
 // Ofertas observadas na vitrine pública da loja, sem extrapolar o histórico.
 const consulta = "2026-12-24";
+const lojaMagalu="https://www.magazinevoce.com.br/magazinelionellojas/";
+const maisVendidos=[
+ ["Todos os destaques","review---4"],
+ ["Tecnologia","category---IN--ET--TE--GA--EA--TB--CI"],
+ ["Casa","category---UD--CM--CJ--FS--MO"],
+ ["Beleza","category---PF--CP"],
+ ["Eletros","category---EP--ED"],
+ ["Esporte","category---ES--MD"]
+];
+function pesquisaMagalu(v){
+ if(!v||v.length>120||/@|:|\/|www\.|\.[a-z]{2,}|(?:\d\D*){10}/i.test(v))return "";
+ const palavras=v.trim().split(/\s+/);
+ if(!palavras.some(x=>/[a-z0-9]/i.test(normal(x))))return "";
+ return lojaMagalu+"busca/"+palavras.map(encodeURIComponent).join("+")+"/";
+}
+function corresponde(p,v){
+ const texto=normal([p.nome,p.detalhe,p.grupo,p.loja,p.url.split("/")[4].replace(/-/g," ")].join(" "));
+ return normal(v).split(/\s+/).every(x=>texto.includes(x));
+}
 const catalogo = [
   ["Samsung Galaxy A07","128 GB · Verde","Tecnologia",809.1,"celular","#68d9aa","https://www.magazinevoce.com.br/magazinelionellojas/celular-samsung-galaxy-a07-128gb-verde-4gb-ram-tela-67-cam-dupla-selfie-8mp/p/240466200/te/ga07/",["https://a-static.mlcdn.com.br/800x560/celular-samsung-galaxy-a07-128gb-verde-4gb-ram-tela-67-cam-dupla-selfie-8mp/magazineluiza/240466200/ca9a3d13b2073d79e74e39bced53f9a3.jpg","https://a-static.mlcdn.com.br/800x560/celular-samsung-galaxy-a07-128gb-verde-4gb-ram-tela-67-cam-dupla-selfie-8mp/magazineluiza/240466200/00830bc12cf2ec736da1f2b503594af4.jpg","https://a-static.mlcdn.com.br/800x560/celular-samsung-galaxy-a07-128gb-verde-4gb-ram-tela-67-cam-dupla-selfie-8mp/magazineluiza/240466200/50dec8eaa5a11dae4989dfcd2a7fa4fd.jpg"]],
   ["Samsung Buds Core","Bluetooth · Branco","Tecnologia",203.4,"fone","#e6eaff","https://www.magazinevoce.com.br/magazinelionellojas/fone-de-ouvido-bluetooth-samsung-buds-core-com-microfone-cancelamento-de-ruido-esportivo-intra-auricular-true-wireless-branco/p/240580400/ea/fobt/","https://a-static.mlcdn.com.br/800x560/fone-de-ouvido-bluetooth-samsung-buds-core-com-microfone-cancelamento-de-ruido-esportivo-intra-auricular-true-wireless-branco/magazineluiza/240580400/489bdb4bbaa038d173845d40eb8bf3a3.jpg"],
@@ -50,7 +70,31 @@ const catalogo = [
   ["Simparic 20mg (3 comp.)","Cães 5,1–10kg · Zoetis","Pet Shop",186.92,"taça","#b5ff16","https://www.magazinevoce.com.br/magazinelionellojas/simparic-20mg-51-10kg-3-comprimido-zoetis/p/cc78cka1d6/pe/atcr/?seller_id=mercadopetbebedouro","https://a-static.mlcdn.com.br/800x560/simparic-20mg-51-10kg-3-comprimido-zoetis/mercadopetbebedouro/326050/ca7b683781bb24e03c6f3fec7807f9e0.jpeg"],
   ["Nebulizador Portátil MedLevensohn","Ultrassônico ML01","Saúde",175.9,"ar","#64e0ff","https://www.magazinevoce.com.br/magazinelionellojas/nebulizador-ultrassonico-portatil-ml01-medlevensohn/p/hgg31g1651/cp/bsin/?seller_id=supersaudavelshopping2","https://a-static.mlcdn.com.br/800x560/nebulizador-ultrassonico-portatil-ml01-medlevensohn/supersaudavelshopping2/39/fe2e0db361c0b91c13387a41b6a1be0f.jpeg"],
   ["Tablet Samsung Galaxy Tab A11+","11\" · 6GB RAM · 128GB","Tecnologia",1812.57,"celular","#68d9aa","https://www.magazinevoce.com.br/magazinelionellojas/tablet-samsung-galaxy-tab-a11-6gb-ram-128gb-11-android-16-octa-core-wi-fi/p/240941200/tb/taba/?seller_id=magazineluiza","https://a-static.mlcdn.com.br/800x560/tablet-samsung-galaxy-tab-a11-6gb-ram-128gb-11-android-16-octa-core-wi-fi/magazineluiza/240941200/51f052dbfcbd7f0a1d3ad4bff1e85e1a.jpg"],
-  ["PlayStation 5 Slim Disk 1TB","1 Controle Branco · Sony","Setup gamer",5099,"celular","#e6eaff","https://www.magazinevoce.com.br/magazinelionellojas/playstation-5-slim-disk-1tb-1-controle-branco-sony/p/240590800/ga/gap5/?seller_id=magazineluiza","https://a-static.mlcdn.com.br/800x560/playstation-5-slim-disk-1tb-1-controle-branco-sony/magazineluiza/240590800/2b9ff5f3b931684ae1e9de65f1a289fa.jpg"]
+  ["PlayStation 5 Slim Disk 1TB","1 Controle Branco · Sony","Setup gamer",5099,"celular","#e6eaff","https://www.magazinevoce.com.br/magazinelionellojas/playstation-5-slim-disk-1tb-1-controle-branco-sony/p/240590800/ga/gap5/?seller_id=magazineluiza","https://a-static.mlcdn.com.br/800x560/playstation-5-slim-disk-1tb-1-controle-branco-sony/magazineluiza/240590800/2b9ff5f3b931684ae1e9de65f1a289fa.jpg"],
+  ["Apple iPhone 16","128 GB · Preto","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/apple-iphone-16-128gb-preto-61-48mp-ios-5g/p/238803400/te/ip16/"],
+  ["Samsung Galaxy A17","5G · 128 GB · Preto","Tecnologia",null,"celular","#68d9aa","https://www.magazinevoce.com.br/magazinelionellojas/celular-samsung-galaxy-a17-128gb-5g-4gb-ram-preto-67-cam-tripla-selfie-13mp/p/240465900/te/ga17/"],
+  ["JBL Wave Buds 2","Bluetooth · Preto","Tecnologia",null,"fone","#e6eaff","https://www.magazinevoce.com.br/magazinelionellojas/fone-jbl-bluetooth-wave-buds-2-tws-ip54-preto-jblwbuds2blk/p/hhh2h092ag/ea/eafn/"],
+  ["Ventilador Mondial VSP-30-B","30 cm · 60 W","Climatização",null,"ventilador","#64e0ff","https://www.magazinevoce.com.br/magazinelionellojas/ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades-60w/p/231203700/ar/arvm/"],
+  ["Britânia Turbo BVT4000","40 cm · 110 V","Climatização",null,"ventilador","#64e0ff","https://www.magazinevoce.com.br/magazinelionellojas/ventilador-britania-turbo-40cm-6-pas-110v-bvt4000/p/bje634e803/ar/arvc/"],
+  ["Sanduicheira Cadence Click","SAN400 · 127 V","Casa e cozinha",null,"grill","#ff9966","https://www.magazinevoce.com.br/magazinelionellojas/sanduicheira-cadence-click-san400-127v-preto/p/cc8003daj3/ep/gset/"],
+  ["Mondial Fast Grill","S12 · 127 V","Casa e cozinha",null,"grill","#ff9966","https://www.magazinevoce.com.br/magazinelionellojas/sanduicheira-fast-grill-e-sandwich-mondial-s12-127v/p/afc92542b0/ep/gset/"],
+  ["Escova Taiff Easy","Secadora · 1200 W","Beleza",null,"escova","#ff92bc","https://www.magazinevoce.com.br/magazinelionellojas/escova-secadora-taiff-easy-1200w/p/236323600/pf/esse/"],
+  ["Escova Britânia BEC07R","Cerâmica · 1300 W","Beleza",null,"escova","#ff92bc","https://www.magazinevoce.com.br/magazinelionellojas/escova-secadora-britania-ceramica-1300w-infrared-bec07r/p/cd8aeag4bb/pf/esse/"],
+  ["Philco Soft Beauty Cherry","4 em 1 · Bivolt","Beleza",null,"escova","#ff92bc","https://www.magazinevoce.com.br/magazinelionellojas/escova-secadora-philco-4-em-1-bivolt-soft-beauty-cherry/p/ebdd22hd0h/pf/esse/"],
+  ["Ar portátil Philco PAC12FN","12.000 BTUs · Frio","Climatização",null,"ar","#86cfff","https://www.magazinevoce.com.br/magazinelionellojas/ar-condicionado-portatil-philco-12-000-btus-frio-pac12fn-branco/p/jg3g000c1e/ar/arpr/"],
+  ["Ar portátil Midea","12.000 BTUs · Frio","Climatização",null,"ar","#86cfff","https://www.magazinevoce.com.br/magazinelionellojas/ar-condicionado-portatil-12000-btus-conectado-frio-midea/p/ddd35j3621/ar/arpr/"],
+  ["Ar portátil Haier","12.000 BTUs · 127 V","Climatização",null,"ar","#86cfff","https://www.magazinevoce.com.br/magazinelionellojas/ar-condicionado-portatil-haier-12000-btu-h-frio-r32-hmpf-12fc1nbp-branco-127v/p/ed906fdf0h/ar/arpr/"],
+  ["Motorola Moto G35","5G · 128 GB","Tecnologia",null,"celular","#68d9aa","https://www.magazinevoce.com.br/magazinelionellojas/smartphone-motorola-moto-g35-5g-128gb-tela-6-7-1-000-nits-8gb-ramboost-camera-50mp-selfie-16mp/p/dhf143b6dh/te/mg35/"],
+  ["Motorola G56","5G · 256 GB · Cinza","Tecnologia",null,"celular","#68d9aa","https://www.magazinevoce.com.br/magazinelionellojas/smartphone-motorola-g56-256gb-cinza-5g-8gb-de-ram-67-full-hd-cam-dupla-selfie-32mp/p/240247800/te/mg56/"],
+  ["Apple iPhone 17","256 GB · Azul névoa","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/apple-iphone-17-256gb-azul-nevoa-63-48mp-ios-5g/p/241268300/te/ip17/"],
+  ["Apple iPhone 16e","128 GB · Preto","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/apple-iphone-16e-128gb-preto-61-48mp-ios-5g/p/240060000/te/i16e/"],
+  ["Samsung Galaxy S25","5G · 256 GB · Azul","Tecnologia",null,"celular","#68d9aa","https://www.magazinevoce.com.br/magazinelionellojas/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/p/238922700/te/gs25/"],
+  ["Apple AirPods 4","Fones sem fio","Tecnologia",null,"fone","#e6eaff","https://www.magazinevoce.com.br/magazinelionellojas/apple-airpods-4/p/238741300/ea/fngm/"],
+  ["AirPods 4 com ANC","Cancelamento ativo de ruído","Tecnologia",null,"fone","#e6eaff","https://www.magazinevoce.com.br/magazinelionellojas/apple-airpods-4-com-cancelamento-ativo-de-ruido/p/238741200/ea/aair/"],
+  ["Philips TAT1209","Bluetooth · Preto","Tecnologia",null,"fone","#e6eaff","https://www.magazinevoce.com.br/magazinelionellojas/fone-de-ouvido-bluetooth-philips-tat1209bk-00-tws-preto/p/ha70hh29a4/ea/fobt/"],
+  ["Ventilador Arno Xtreme Force","Parede · 40 cm","Climatização",null,"ventilador","#64e0ff","https://www.magazinevoce.com.br/magazinelionellojas/ventilador-de-parede-arno-vb4p-xtreme-force-breeze-40cm/p/hb97j4d574/ar/arvp/"],
+  ["Grill Britânia Press","BGR27I · 850 W","Casa e cozinha",null,"grill","#ff9966","https://www.magazinevoce.com.br/magazinelionellojas/sanduicheira-grill-britania-press-bgr27i-850w-preto-inox-110v/p/dj296f4232/ep/epgr/"],
+  ["Escova Mondial by Juliette","Golden Rose · 1200 W","Beleza",null,"escova","#ff92bc","https://www.magazinevoce.com.br/magazinelionellojas/escova-secadora-by-juliette-mondial-golden-rose-1200w-bivolt-es-ju-01/p/jf6kb4hca7/pf/esse/"]
 ].map(([nome,detalhe,grupo,preco,tipo,cor,url,img])=>({nome,detalhe,grupo,preco,tipo,cor,url,imgs:Array.isArray(img)?img:img?[img]:[],loja:"Magalu"}));
 
 function FotoProduto({p}){
@@ -58,7 +102,7 @@ function FotoProduto({p}){
  const [idx,setIdx]=useState(0);
  const [falhas,setFalhas]=useState({});
  const validas=imgs.filter((_,i)=>!falhas[i]);
- if(!validas.length)return <Arte p={p}/>;
+ if(!validas.length)return <a className="desenho" href={p.url} target="_blank" rel="sponsored noopener" aria-label={"Ver "+p.nome+" no Magalu"}><Arte p={p}/></a>;
  const atual=Math.min(idx,validas.length-1);
  const ir=(delta,e)=>{e.preventDefault();e.stopPropagation();setIdx((atual+delta+validas.length)%validas.length)};
  return <div className="galeria">
@@ -104,25 +148,43 @@ export default function Home(){
  const dialog=useRef(null);
  const [vigente,V]=useState(false);
  const [user,setUser]=useState(null),[emailLogin,setEmailLogin]=useState(""),[authMsg,setAuthMsg]=useState("");
- const [whats,setWhats]=useState(""),[aceitaWhats,setAceitaWhats]=useState(false),[perfilMsg,setPerfilMsg]=useState("");
- const authDialog=useRef(null);
+ const authDialog=useRef(null),painel=useRef(null);
+ const [legado,existeLegado]=useState(false);
+ function importar(){
+  if(!user||!ok||!window.confirm("Importar os links, favoritos e metas da versão anterior deste navegador? Confirme apenas se esses dados são seus."))return;
+  try{
+   const anteriores=JSON.parse(localStorage.getItem("rasstro:links:v2")||localStorage.getItem("rasstro:links:v1")||"[]").map(restaurar).filter(Boolean);
+   const antigos=JSON.parse(localStorage.getItem("rs:fav")||"[]");
+   const alvos=JSON.parse(localStorage.getItem("rs:metas")||"{}");
+   const nomes=catalogo.map(p=>p.nome);
+   if(gravar(chave,[...links,...anteriores.filter(a=>!links.some(l=>l.chave===a.chave))],setLinks)&&
+    gravar(favoritos,[...new Set([...fav,...antigos.filter(n=>nomes.includes(n))])],F)&&
+    gravar(metasKey,{...Object.fromEntries(Object.entries(alvos).filter(([n,v])=>nomes.includes(n)&&Number.isFinite(v))),...metas},M)){
+    localStorage.setItem("rs:importado","1");existeLegado(false)
+   }
+  }catch{D("Não foi possível importar os dados antigos.")}
+ }
+ const [preferencia,setPreferencia]=useState(false);
+ const dono=user?.id||"visitante";
+ const chave="rasstro:links:v3:"+dono;
+ const favoritos="rs:fav:"+dono, metasKey="rs:metas:"+dono;
  useEffect(()=>{
   const sb=getSupabase();if(!sb)return;
-  const carregarPerfil=async(u)=>{
-   if(!u){setWhats("");setAceitaWhats(false);return}
-   const {data}=await sb.from("perfis_alerta").select("whatsapp,aceita_whatsapp").eq("user_id",u.id).maybeSingle();
-   if(data){setWhats(data.whatsapp||"");setAceitaWhats(!!data.aceita_whatsapp)}
-  };
-  sb.auth.getSession().then(({data})=>{const u=data?.session?.user||null;setUser(u);carregarPerfil(u)});
-  const {data:sub}=sb.auth.onAuthStateChange((_ev,session)=>{const u=session?.user||null;setUser(u);carregarPerfil(u)});
-  return ()=>sub?.subscription?.unsubscribe();
+  const {data}=sb.auth.onAuthStateChange((_ev,session)=>setUser(session?.user||null));
+  return ()=>data.subscription.unsubscribe();
  },[]);
+ useEffect(()=>{setPreferencia(false);dialog.current?.close();if(user)authDialog.current?.close()},[dono]);
+ function abrirConta(whatsapp=false){
+  if(!user)return abrirLogin();
+  dialog.current?.close();painel.current?.showModal();
+  if(whatsapp)requestAnimationFrame(()=>painel.current?.querySelector("input[type=tel]")?.focus());
+ }
  function abrirLogin(motivo=""){setAuthMsg(motivo);authDialog.current?.showModal()}
  async function entrarGoogle(){
   const sb=getSupabase();
   if(!sb)return setAuthMsg("Login indisponível neste ambiente.");
   setAuthMsg("Redirecionando para o Google...");
-  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:"https://www.rasstro.com.br"}});
+  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{queryParams:{prompt:"select_account"},redirectTo:"https://www.rasstro.com.br"}});
   if(error)setAuthMsg("Não foi possível iniciar o login com Google: "+error.message);
  }
  async function entrarEmail(e){
@@ -132,26 +194,19 @@ export default function Home(){
   const {error}=await sb.auth.signInWithOtp({email:addr,options:{emailRedirectTo:"https://www.rasstro.com.br"}});
   setAuthMsg(error?"Erro: "+error.message:"Enviamos um link de acesso para "+addr+".");
  }
- async function sair(){const sb=getSupabase();if(sb)await sb.auth.signOut();setUser(null)}
- async function salvarWhatsapp(e){
-  e.preventDefault();const sb=getSupabase();
-  if(!sb||!user)return abrirLogin("Entre com sua conta Google para salvar seu WhatsApp.");
-  const limpo=whats.replace(/\D/g,"");
-  if(limpo&&limpo.length<10)return setPerfilMsg("Informe DDD + número (ex.: 11999999999).");
-  const {error}=await sb.from("perfis_alerta").upsert({user_id:user.id,email:user.email,whatsapp:limpo||null,aceita_whatsapp:!!aceitaWhats&&!!limpo,updated_at:new Date().toISOString()});
-  setPerfilMsg(error?"Erro ao salvar: "+error.message:"Preferência de alerta salva na sua conta.");
- }
  useEffect(()=>{
   const atualizar=()=>V(new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Sao_Paulo"}).format(new Date())===consulta);
   atualizar();const timer=setInterval(atualizar,30000);return ()=>clearInterval(timer);
  },[]);
  useEffect(()=>{
+  K(false);setLinks([]);F([]);M({});D("");A(null);
   try{
    const read=(k,d)=>JSON.parse(localStorage.getItem(k)||d);
-   setLinks(read(chave,localStorage.getItem("rasstro:links:v1")||"[]").map(restaurar).filter(Boolean));
-   F(read("rs:fav","[]").filter(n=>catalogo.some(p=>p.nome===n)));M(Object.fromEntries(Object.entries(read("rs:metas","{}")).filter(([n])=>catalogo.some(p=>p.nome===n))));K(true);
+   existeLegado(!localStorage.getItem("rs:importado")&&["rasstro:links:v1","rasstro:links:v2","rs:fav","rs:metas"].some(k=>localStorage.getItem(k)?.length>2));
+   setLinks(read(chave,"[]").map(restaurar).filter(Boolean));
+   F(read(favoritos,"[]").filter(n=>catalogo.some(p=>p.nome===n)));M(Object.fromEntries(Object.entries(read(metasKey,"{}")).filter(([n])=>catalogo.some(p=>p.nome===n))));K(true);
   }catch{D("Não foi possível ler os dados deste navegador.")}
- },[]);
+ },[dono]);
  useEffect(()=>{
   const els=document.querySelectorAll("#rs .reveal");
   if(!("IntersectionObserver" in window)){els.forEach(el=>el.classList.add("in"));return}
@@ -183,12 +238,9 @@ export default function Home(){
   catch{D("Sem acesso ao armazenamento do navegador.");return false}
  }
  function filtrar(c){C(c);L("Todas");T("");Q("");QT("");O("Padrão");D("")}
- function buscarProduto(e){
-  e.preventDefault();const v=qTopo.trim();
-  filtrar("Destaques");T(v);QT(v);document.getElementById("vitrine").scrollIntoView();
- }
- function buscar(e){
-  e.preventDefault();const v=q.trim();
+ function buscarProduto(e){buscar(e,qTopo)}
+ function buscar(e,entrada=q){
+  e.preventDefault();const v=entrada.trim();
   if(/^(https?:|www\.)/i.test(v)){
    if(!user){abrirLogin("Faça login com Google para salvar links e monitorar preços.");return}
    const item=restaurar(v);if(item)item.nome=catalogo.find(p=>p.url===item.url)?.nome||"";
@@ -196,17 +248,21 @@ export default function Home(){
    if(links.some(x=>x.chave===item.chave))return D("Esse produto já está nos seus links.");
    if(gravar(chave,[item,...links],setLinks)){
     const sb=getSupabase();
-    if(sb&&user)sb.from("links_monitorados").upsert({user_id:user.id,chave:item.chave,loja:item.loja,url:item.url,nome:item.nome},{onConflict:"user_id,chave"});
-    Q("");D("Link salvo na sua conta. Registre o preço em Meus links.");document.getElementById("salvos").scrollIntoView();
+    if(sb&&user)void sb.from("links_monitorados").upsert({user_id:user.id,chave:item.chave,loja:item.loja,url:item.url,nome:item.nome},{onConflict:"user_id,chave"}).then(({error})=>{if(error)D("Link salvo apenas neste navegador.")});
+    Q("");D("Link salvo neste navegador para sua conta. Registre o preço em Meus links.");document.getElementById("salvos").scrollIntoView();
    }
-  }else{filtrar("Destaques");T(v);Q(v);document.getElementById("vitrine").scrollIntoView()}
+  }else{
+   const dest=pesquisaMagalu(v);
+   if(dest&&!catalogo.some(p=>corresponde(p,v))){window.location.assign(dest);return}
+   filtrar("Destaques");T(v);QT(v);Q(v);document.getElementById("vitrine").scrollIntoView()
+  }
  }
  const mostrar=(p)=>{if(!user){abrirLogin("Entre com Google para criar metas e monitorar preços.");return}A(p);dialog.current.showModal()};
- const lista=catalogo.filter(p=>(cat==="Destaques"||(cat==="Favoritos"&&fav.includes(p.nome))||(cat==="Até R$ 100"&&(!vigente||p.preco<=100))||cat===p.grupo)
- &&(loja==="Todas"||p.loja===loja)&&normal(p.nome+" "+p.grupo+" "+p.detalhe+" "+p.loja).includes(normal(termo)))
- .sort((a,b)=>ordem==="Nome"?a.nome.localeCompare(b.nome,"pt-BR"):vigente&&ordem==="Menor preço"?a.preco-b.preco:0);
+ const lista=catalogo.filter(p=>(cat==="Destaques"||(cat==="Favoritos"&&fav.includes(p.nome))||(cat==="Até R$ 100"&&(!vigente||(p.preco!=null&&p.preco<=100)))||cat===p.grupo)
+ &&(loja==="Todas"||p.loja===loja)&&corresponde(p,termo))
+ .sort((a,b)=>ordem==="Nome"?a.nome.localeCompare(b.nome,"pt-BR"):vigente&&ordem==="Menor preço"?(a.preco??Infinity)-(b.preco??Infinity):0);
  function meta(e){
-  e.preventDefault();if(gravar("rs:metas",{...metas,[ativo.nome]:Number(e.currentTarget.elements.meta.value)},M)){
+  e.preventDefault();if(gravar(metasKey,{...metas,[ativo.nome]:Number(e.currentTarget.elements.meta.value)},M)){
    dialog.current.close();mostrar(null)
   }
  }
@@ -221,7 +277,7 @@ export default function Home(){
  <button onClick={()=>mostrar(null)}>Minhas metas ({Object.keys(metas).length})</button>
  <a aria-label="Favoritos" href="#vitrine" onClick={()=>filtrar("Favoritos")}>♡ {fav.length}</a>
  <a href="#salvos">Meus links ({links.length})</a>
- {user?<button className="btn-user" onClick={sair} title={user.email}>{(user.user_metadata?.full_name||user.email||"Conta").split(" ")[0]} · Sair</button>:<button className="btn-login" onClick={()=>abrirLogin("")}>Entrar</button>}
+ {user?<Conta key={dono} user={user} painel={painel} onPreferencia={setPreferencia} trocar={()=>{setEmailLogin("");abrirLogin("Escolha outra conta para entrar.")}}/>:<button className="btn-login" onClick={()=>abrirLogin("")}>Entrar</button>}
  </nav></header>
  <main>
  <div className="banner"><div className="wrap stage">
@@ -250,64 +306,62 @@ export default function Home(){
  <form className="search" onSubmit={buscar}>
  <input aria-label="Produto ou link" maxLength={4096} value={q} onChange={e=>{Q(e.target.value);D("")}} placeholder="Busque um produto ou cole o link"/>
  <button className="cta" disabled={!ok&&/^https?:/i.test(q.trim())}>{/^(https?:|www\.)/i.test(q.trim())?"Salvar link":"Buscar"}</button>
- </form><div role="status" style={{marginTop:10}}>{msg}</div></div>
+ </form><small>Sem resultados? A busca continua na Magalu.</small><div role="status" style={{marginTop:10}}>{msg}</div></div>
  <div className="glass hero-in"><strong className="lime">Seleção Magalu</strong><div style={{height:138}}><Arte p={catalogo[0]}/></div><a href="#vitrine" onClick={()=>filtrar("Destaques")}>Ver os {catalogo.length} produtos ↓</a></div>
  </div></div>
  <div className="wrap">
  <section className="section" id="vitrine">
  <div className="row spread reveal"><h2>Vitrine RASSTRO</h2><span className="tag">Magalu · Lionellojas</span></div>
- <p className="aviso">Podemos receber comissão pelas compras nos links desta vitrine. {vigente?"Preços no Pix consultados em 24/12/2026, sem frete. ":""}Confira o preço e a disponibilidade na loja. Fotos obtidas da vitrine pública em 24/12/2026.</p>
+ <p className="aviso">Podemos receber comissão pelas compras nos links desta vitrine. {vigente?"Preços no Pix consultados em 24/12/2026, sem frete. ":""}Confira o preço e a disponibilidade na loja. Fotos e ilustrações. Buscas sem resultado abrem a loja Lionellojas na Magalu.</p>
+ {!termo&&cat==="Destaques"&&<section className="rs-rank"><strong>Mais vendidos na Magalu ↗</strong><small>Ofertas do dia por volume de vendas · abre na Lionellojas</small><div>{maisVendidos.map(([label,filtro])=><a key={label} href={lojaMagalu+"selecao/ofertasdodia/?sortOrientation=desc&sortType=soldQuantity&filters="+filtro} target="_blank" rel="sponsored noopener">{label} ↗</a>)}</div></section>}
  <div className="row controls">
  {["Destaques",...(vigente?["Até R$ 100"]:[]),"Tecnologia","TV e áudio","Setup gamer","Casa e cozinha","Climatização","Beleza","Esporte","Ferramentas","Móveis","Livros","Pet Shop","Saúde","Favoritos"].map(c=><button key={c} className={cat===c?"on":""} aria-pressed={cat===c} onClick={()=>filtrar(c)}>{c}</button>)}
  <select aria-label="Ordenar por" value={vigente?ordem:ordem==="Nome"?"Nome":"Padrão"} onChange={e=>O(e.target.value)}><option value="Padrão">Ordenar</option>{vigente&&<option>Menor preço</option>}<option>Nome</option></select>
  </div>
- {termo&&<p>Busca por “{termo}”</p>}
+ {termo&&<div className="rs-results"><p>{lista.length} resultado(s) para “{termo}”</p>{pesquisaMagalu(termo)&&<a className="store-cta" href={pesquisaMagalu(termo)} target="_blank" rel="noopener sponsored">Ver mais na Magalu ↗</a>}</div>}
  {!lista.length&&<p>Nenhum produto nesta seleção. <button onClick={()=>filtrar("Destaques")}>Mostrar todos</button></p>}
  <div className="cards">{lista.map((p,idx)=>{
  const f=fav.includes(p.nome);
  return <article key={p.nome} className="reveal" style={{"--d":Math.min(idx*55,330)+"ms"}}>
  <div className="photo magfoto-real">
  <FotoProduto p={p}/>
- <button className="heart" disabled={!ok} aria-pressed={f} aria-label={"Favoritar "+p.nome} onClick={()=>gravar("rs:fav",f?fav.filter(n=>n!==p.nome):[...fav,p.nome],F)}>{f?"♥":"♡"}</button></div>
+ <button className="heart" disabled={!ok} aria-pressed={f} aria-label={"Favoritar "+p.nome} onClick={()=>gravar(favoritos,f?fav.filter(n=>n!==p.nome):[...fav,p.nome],F)}>{f?"♥":"♡"}</button></div>
  <div className="info"><small>{p.grupo}</small><h3>{p.nome}</h3><small>{p.detalhe}</small>
- {vigente&&<div className="pix"><strong className="value">{brl(p.preco)}</strong> no Pix</div>}
+ {vigente&&p.preco!=null?<div className="pix"><strong className="value">{brl(p.preco)}</strong> no Pix</div>:<small>Consultar preço na loja</small>}
  <div className="row actions"><a className="magbuy" href={p.url} target="_blank" rel="sponsored noopener">Ver no Magalu ↗</a>
  <button aria-label={"Definir meta para "+p.nome} onClick={()=>mostrar(p)} style={{color:metas[p.nome]?"#073ff5":"inherit"}}><Sino/></button></div></div>
  </article>})}</div></section>
-<section className="sheet reveal" id="salvos"><div className="row spread"><h3>Meus links e alertas ({links.length})</h3>{!user&&<button className="btn-login-dark" onClick={()=>abrirLogin("Entre com Google para monitorar seus links e ativar alertas.")}>Entrar com Google</button>}</div>
- <p>{user?"Sua conta está conectada ("+user.email+"). Cole um link na busca acima para monitorar.":"A vitrine é aberta para todos. Para salvar links, monitorar preços e receber alertas, entre com sua conta Google."}</p>
- {user&&<form className="whats-box" onSubmit={salvarWhatsapp}>
-  <label className="whats-field"><span>WhatsApp para alertas (opcional)</span><input type="tel" value={whats} onChange={e=>setWhats(e.target.value)} placeholder="(11) 99999-9999" maxLength={20}/></label>
-  <label className="whats-check"><input type="checkbox" checked={aceitaWhats} onChange={e=>setAceitaWhats(e.target.checked)}/>Quero receber avisos de queda de preço no WhatsApp quando o envio automático for ativado.</label>
-  <button type="submit" className="cta">Salvar WhatsApp</button>
-  {perfilMsg&&<small role="status">{perfilMsg}</small>}
- </form>}
- {links.map(p=><Registro key={p.chave} item={p} salvar={novo=>gravar(chave,links.map(x=>x.chave===p.chave?novo:x),setLinks)} remover={()=>gravar(chave,links.filter(x=>x.chave!==p.chave),setLinks)}/>)}
+<section className="sheet reveal" id="salvos"><div className="row spread"><h3>Meus links e alertas ({links.length})</h3>{!user&&<button className="btn-login-dark" onClick={()=>abrirLogin("Entre com Google para acompanhar preços e definir metas.")}>Entrar com Google</button>}</div>
+ <p>{user?"Sua conta está conectada ("+user.email+"). Os links e as metas ficam neste navegador. Registre os preços manualmente.":"Entre para salvar links e metas neste navegador. Os avisos automáticos ainda não estão ativos."}</p>
+ {user&&<button onClick={()=>abrirConta(true)}>{preferencia?"Gerenciar WhatsApp":"Configurar WhatsApp (opcional)"}</button>}
+ {user&&legado&&<button onClick={importar}>Importar meus dados da versão anterior</button>}
+ {user&&links.map(p=><Registro key={p.chave} item={p} salvar={novo=>gravar(chave,links.map(x=>x.chave===p.chave?novo:x),setLinks)} remover={()=>gravar(chave,links.filter(x=>x.chave!==p.chave),setLinks)}/>)}
  </section>
  <footer>RASSTRO · Compra, pagamento e entrega pela loja de destino.</footer>
  </div></main>
  <dialog ref={dialog} aria-label="Metas de preço">
  <div className="row spread"><strong>{ativo?"Definir meta":"Minhas metas"}</strong><button onClick={()=>dialog.current.close()}>Fechar ×</button></div>
+ {user&&<div className="rs-remind">{preferencia?"Preferência de WhatsApp salva. O envio ainda não está ativo.":"Salve sua meta mesmo sem WhatsApp. Para futuros avisos, cadastre o número e autorize o envio."}<br/><button onClick={()=>abrirConta(true)}>{preferencia?"Editar WhatsApp":"Configurar WhatsApp (opcional)"}</button></div>}
  {ativo?<div key={ativo.nome}><h3 style={{marginTop:16}}>{ativo.nome}</h3>
  <a className="store-cta" href={ativo.url} target="_blank" rel="sponsored noopener">Ver no Magalu ↗</a>
  <form onSubmit={meta}><p><label htmlFor="meta">Preço desejado em reais</label></p>
- <div className="row"><input id="meta" name="meta" type="number" step="0.01" min="0.01" defaultValue={metas[ativo.nome]??(vigente?ativo.preco:"")} required style={{width:145}}/>
+ <div className="row"><input id="meta" name="meta" type="number" step="0.01" min="0.01" defaultValue={metas[ativo.nome]??(vigente?(ativo.preco??""):"")} required style={{width:145}}/>
  <button className="cta" disabled={!ok}>Salvar meta</button></div></form></div>
  :<div>{!Object.keys(metas).length&&<p>Use o sino de um produto para definir uma meta.</p>}
  {catalogo.filter(p=>metas[p.nome]).map(p=><div key={p.nome} className="line"><strong>{p.nome}</strong>
- <p>Meta de {brl(metas[p.nome])}{vigente?(p.preco<=metas[p.nome]?" · Preço consultado dentro da meta":" · Preço consultado acima da meta"):""}</p>
- <button onClick={()=>A(p)}>Editar</button> <button onClick={()=>{const nova={...metas};delete nova[p.nome];gravar("rs:metas",nova,M)}}>Remover</button></div>)}</div>}
+ <p>Meta de {brl(metas[p.nome])}{vigente&&p.preco!=null?(p.preco<=metas[p.nome]?" · Preço consultado dentro da meta":" · Preço consultado acima da meta"):""}</p>
+ <button onClick={()=>A(p)}>Editar</button> <button onClick={()=>{const nova={...metas};delete nova[p.nome];gravar(metasKey,nova,M)}}>Remover</button></div>)}</div>}
  <p><small>Metas salvas neste navegador. Não enviamos notificações.</small></p>
  </dialog>
  <dialog ref={authDialog} className="auth-dialog" aria-label="Entrar na RASSTRO">
  <div className="row spread"><strong>Entrar na RASSTRO</strong><button onClick={()=>authDialog.current.close()}>Fechar ×</button></div>
- <p className="auth-sub">{authMsg||"A vitrine é aberta. Faça login apenas para salvar links, monitorar preços e receber alertas."}</p>
+ <p className="auth-sub">{authMsg||"A vitrine é aberta. Faça login apenas para salvar links e definir metas."}</p>
  <button type="button" className="google-btn" onClick={entrarGoogle}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.4H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.9-5H1.1v3.1C3.1 21.4 7.2 24 12 24Z"/><path fill="#FBBC05" d="M5.1 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.1C.4 8.2 0 10.1 0 12s.4 3.8 1.1 5.4l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.2 0 3.1 2.6 1.1 6.6l4 3.1c1-2.9 3.7-4.9 6.9-4.9Z"/></svg>Continuar com Google</button>
  <div className="auth-sep"><span>ou por e-mail</span></div>
  <form onSubmit={entrarEmail} className="auth-email"><input type="email" required value={emailLogin} onChange={e=>setEmailLogin(e.target.value)} placeholder="seuemail@exemplo.com"/><button type="submit" className="cta">Enviar link</button></form>
  </dialog></div>
 }
-const chave = "rasstro:links:v2";
+
 
 function identificar(valor) {
   let u;

@@ -4,14 +4,7 @@ Arquivo mantido por **todas as IAs** que editam este repositório (`Antigravity`
 
 ## Protocolo para IAs
 Sempre que alterar código neste repositório:
-1. Adicione uma nova entrada no **topo** da seção `## Histórico
-
-### 2026-12-24 — GPT — branch `vitrine-magalu-24dez`
-- **Commit** Publicar catálogo de 43 produtos e corrigir retorno da autenticação (base df572ce).
-- **Arquivos** app/page.js, CHANGELOG_IA.md.
-- **Resumo** Contagem automática da vitrine. Login Google e link por e-mail direcionados ao domínio canônico. Site URL do Supabase atualizado de localhost para https://www.rasstro.com.br. Verificar com login real do usuário. Sem alteração na coleta dos preços ou no envio de alertas.
-- **Deploy** Prévia e produção autorizada após validação.
-` (mais recente primeiro).
+1. Adicione uma nova entrada no **topo** da seção `## Histórico` (mais recente primeiro).
 2. Informe: `data (ISO)`, `agente`, `branch`, `commits`, `arquivos`, `resumo técnico` e `status de deploy` (`preview` vs `production`).
 3. **Nunca** sobrescreva entradas anteriores e **não** publique em produção (`www.rasstro.com.br`) sem aprovação explícita do usuário — use sempre branch/deploy de prévia.
 
@@ -25,6 +18,20 @@ Sempre que alterar código neste repositório:
 ---
 
 ## Histórico
+
+### 2026-12-24 — GPT — vitrine-magalu-24dez
+- **Commit** Conta lateral, preferências e busca na Lionellojas (base 0dd1a5c).
+- **Arquivos** app/page.js, app/Conta.js, app/conta.css, CHANGELOG_IA.md e migrações de perfil.
+- **Resumo** Perfil com foto e telefone opcional, consentimento, troca de sessão, separação de dados locais por conta. 67 itens, 24 novos com base em páginas Magalu, sem preço presumido. Busca complementar e listas de vendas externas. Validar o ranking e a atribuição das vendas no painel. Em futuras atualizações, incluir produtos verificados sem duplicar códigos.
+- **Deploy** Prévia e produção após validação, autorizadas pelo usuário.
+
+
+### 2026-12-24 — GPT — branch `vitrine-magalu-24dez`
+- **Commit** Publicar catálogo de 43 produtos e corrigir retorno da autenticação (base df572ce).
+- **Arquivos** app/page.js, CHANGELOG_IA.md.
+- **Resumo** Contagem automática da vitrine. Login Google e link por e-mail direcionados ao domínio canônico. Site URL do Supabase atualizado de localhost para https://www.rasstro.com.br. Verificar com login real do usuário. Sem alteração na coleta dos preços ou no envio de alertas.
+- **Deploy** Publicado em produção (0dd1a5c).
+
 
 ### 2026-12-24 — Antigravity — branch `vitrine-magalu-24dez`
 - **Commits:** `a457e18`, `dd2d0a6`, `0963125`, `de342a5`
