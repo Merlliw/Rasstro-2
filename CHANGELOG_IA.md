@@ -20,6 +20,12 @@ Sempre que alterar código neste repositório:
 ## Histórico
 
 ### 2026-12-24 — GPT — vitrine-magalu-24dez
+- **Commit** Cabeçalho compacto e menu móvel (base 3afe7f1).
+- **Arquivos** app/page.js, app/vitrine.css, CHANGELOG_IA.md.
+- **Resumo** Limite de largura e atalhos agrupados no desktop. Logo, busca, sessão e menu em linha única até 960px. Adicionadas duas variantes do iPhone 17 com fotos oficiais da Magalu. Total de 72 itens, 170 referências e 64 galerias múltiplas.
+- **Deploy** Prévia e produção após validação.
+
+### 2026-12-24 — GPT — vitrine-magalu-24dez
 - **Commit** Galerias de produtos Magalu e ampliação, base 4a040c0.
 - **Arquivos** app/page.js, app/vitrine.css, CHANGELOG_IA.md.
 - **Resumo** 70 itens com 164 referências de fotos da Magalu. 62 galerias com múltiplas imagens. Lupa com navegação por setas, versões de 800×560 e 1200×1200 e alternativas em caso de erro. O Philips TAT1209BK/00 usa fotos do mesmo modelo preto em outra oferta Magalu. Dimensões finais dependem do servidor de imagens.

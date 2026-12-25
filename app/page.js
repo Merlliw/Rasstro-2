@@ -97,7 +97,9 @@ const catalogo = [
   ["Escova Mondial by Juliette","Golden Rose · 1200 W","Beleza",null,"escova","#ff92bc","https://www.magazinevoce.com.br/magazinelionellojas/escova-secadora-by-juliette-mondial-golden-rose-1200w-bivolt-es-ju-01/p/jf6kb4hca7/pf/esse/",["https://a-static.mlcdn.com.br/800x560/escova-secadora-by-juliette-mondial-golden-rose-1200w-bivolt-es-ju-01/jajamagazine/skuhj00000283/f998ec390c9aa0146ca7a2f08c2917fc.jpeg","https://a-static.mlcdn.com.br/800x560/escova-secadora-by-juliette-mondial-golden-rose-1200w-bivolt-es-ju-01/jajamagazine/skuhj00000283/1c4347ad6f196718511679f512c42aac.jpeg","https://a-static.mlcdn.com.br/800x560/escova-secadora-by-juliette-mondial-golden-rose-1200w-bivolt-es-ju-01/jajamagazine/skuhj00000283/609cb7725adc219b31e2fd253e6328dd.jpeg","https://a-static.mlcdn.com.br/800x560/escova-secadora-by-juliette-mondial-golden-rose-1200w-bivolt-es-ju-01/jajamagazine/skuhj00000283/82c1244e4e964b2a82f5029412790302.jpeg"]],
   ["Xiaomi Redmi Note 14","256 GB · 8 GB RAM","Tecnologia",null,"celular","#68d9aa","https://www.magazinevoce.com.br/magazinelionellojas/xiaomi-redmi-note-14-256gb-8gb-camera-108mp-20mp-tela-6-67-amoled-120hz-fhd-plus-dual-sim-chip-ip54/p/cg0e0210jb/te/rn14/",["https://a-static.mlcdn.com.br/800x560/xiaomi-redmi-note-14-256gb-8gb-camera-108mp-20mp-tela-6-67-amoled-120hz-fhd-plus-dual-sim-chip-ip54/multipresenteseprodutos/note14verde256gb8gb/de12581f5fe0b839ce818f9ad06c53d9.jpeg","https://a-static.mlcdn.com.br/800x560/xiaomi-redmi-note-14-256gb-8gb-camera-108mp-20mp-tela-6-67-amoled-120hz-fhd-plus-dual-sim-chip-ip54/multipresenteseprodutos/note14verde256gb8gb/7df70611a5fb1884b922d62b6ac9d01d.jpeg"]],
   ["Xiaomi POCO X7 Pro","5G · 256 GB · Preto","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/smartphone-xiaomi-poco-x7-pro-5g-8gb-ram-256gb-rom-dual-sim-tela-6-67-black-preto/p/je600bb793/te/pc7p/",["https://a-static.mlcdn.com.br/800x560/smartphone-xiaomi-poco-x7-pro-5g-8gb-ram-256gb-rom-dual-sim-tela-6-67-black-preto/compustar/93f5175c130c11f1bf2942010a480d0c/774be738c6cbfe22bd60fde5bea8b7c9.jpeg","https://a-static.mlcdn.com.br/800x560/smartphone-xiaomi-poco-x7-pro-5g-8gb-ram-256gb-rom-dual-sim-tela-6-67-black-preto/compustar/93f5175c130c11f1bf2942010a480d0c/bb2a55137d8e203d85079a4ed584fd67.jpeg","https://a-static.mlcdn.com.br/800x560/smartphone-xiaomi-poco-x7-pro-5g-8gb-ram-256gb-rom-dual-sim-tela-6-67-black-preto/compustar/93f5175c130c11f1bf2942010a480d0c/aedb315fe04e9da12fe0cadd064c2c1c.jpeg"]],
-  ["Ar portátil Philco PAC12QN","12.000 BTUs · Quente e frio","Climatização",null,"ar","#86cfff","https://www.magazinevoce.com.br/magazinelionellojas/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/p/ek7bg7j8k0/ar/arpr/",["https://a-static.mlcdn.com.br/800x560/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/fidcomex/phpac12qn2br/05199965dfc10071f8d145ee3ffb2822.jpeg","https://a-static.mlcdn.com.br/800x560/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/fidcomex/phpac12qn2br/ea5e538c9a5bf5429e241d949a862824.jpeg","https://a-static.mlcdn.com.br/800x560/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/fidcomex/phpac12qn2br/4ed97a1b65815df4460a5417e773e023.jpeg"]]
+  ["Ar portátil Philco PAC12QN","12.000 BTUs · Quente e frio","Climatização",null,"ar","#86cfff","https://www.magazinevoce.com.br/magazinelionellojas/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/p/ek7bg7j8k0/ar/arpr/",["https://a-static.mlcdn.com.br/800x560/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/fidcomex/phpac12qn2br/05199965dfc10071f8d145ee3ffb2822.jpeg","https://a-static.mlcdn.com.br/800x560/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/fidcomex/phpac12qn2br/ea5e538c9a5bf5429e241d949a862824.jpeg","https://a-static.mlcdn.com.br/800x560/ar-condicionado-portatil-philco-12-000-btus-quente-e-frio-4-em-1-pac12qn-branco/fidcomex/phpac12qn2br/4ed97a1b65815df4460a5417e773e023.jpeg"]],
+  ["Apple iPhone 17 · Sálvia","256 GB · 5G","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/apple-iphone-17-256gb-salvia-63-48mp-ios-5g/p/241267200/te/ip17/",["https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-salvia-63-48mp-ios-5g/magazineluiza/241267200/7f9238f51143ac79b63a192931aade8f.jpg","https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-salvia-63-48mp-ios-5g/magazineluiza/241267200/02cf5f9f847ff8548e7572cddc1132dd.jpg","https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-salvia-63-48mp-ios-5g/magazineluiza/241267200/1a6cab20f6da6979d7c1d89cc6a4a0be.jpg"]],
+  ["Apple iPhone 17 · Lavanda","256 GB · 5G","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/p/241267500/te/ip17/",["https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/magazineluiza/241267500/fc98a757f5cc9e01884cb39c48f64be0.jpg","https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/magazineluiza/241267500/a4acdce9a5d22e04364dfa2801ddaaf8.jpg","https://a-static.mlcdn.com.br/800x560/apple-iphone-17-256gb-lavanda-63-48mp-ios-5g/magazineluiza/241267500/1a6cab20f6da6979d7c1d89cc6a4a0be.jpg"]]
 ].map(([nome,detalhe,grupo,preco,tipo,cor,url,img])=>({nome,detalhe,grupo,preco,tipo,cor,url,imgs:Array.isArray(img)?img:img?[img]:[],loja:"Magalu"}));
 
 function ImagemMagalu({url,nome,ampliada=false,indisponivel}){
@@ -173,6 +175,23 @@ export default function Home(){
  const [q,Q]=useState(""),[qTopo,QT]=useState(""),[termo,T]=useState(""),[cat,C]=useState("Destaques"),[loja,L]=useState("Todas"),[ordem,O]=useState("Padrão");
  const [msg,D]=useState(""),[ativo,A]=useState(null),[ok,K]=useState(false);
  const dialog=useRef(null);
+ const atalhos=useRef(null);
+ function recolher(){if(atalhos.current)atalhos.current.open=false}
+ useEffect(()=>{
+  const fora=e=>{if(!atalhos.current?.contains(e.target))recolher()};
+  const tecla=e=>{if(e.key==="Escape"&&atalhos.current?.open){recolher();atalhos.current.querySelector("summary").focus()}};
+  const tela=window.matchMedia("(max-width: 960px)");
+  document.addEventListener("pointerdown",fora);
+  document.addEventListener("focusin",fora);
+  document.addEventListener("keydown",tecla);
+  tela.addEventListener("change",recolher);
+  return ()=>{
+   document.removeEventListener("pointerdown",fora);
+   document.removeEventListener("focusin",fora);
+   document.removeEventListener("keydown",tecla);
+   tela.removeEventListener("change",recolher);
+  };
+ },[]);
  const [vigente,V]=useState(false);
  const [user,setUser]=useState(null),[emailLogin,setEmailLogin]=useState(""),[authMsg,setAuthMsg]=useState("");
  const authDialog=useRef(null),painel=useRef(null);
@@ -297,14 +316,25 @@ export default function Home(){
  <header><div className="scroll-bar" aria-hidden="true"/><nav className="wrap row spread">
  <a href="#" className="logo-mark" aria-label="RASSTRO • Início"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#073ff5"/><path d="M9 22V10h7.2c3.2 0 5.3 1.7 5.3 4.5 0 2-1.1 3.5-3 4.1l3.5 3.4h-4.1l-3-3.1h-2.1V22H9zm3.8-6.4h3c1.3 0 2-.6 2-1.6s-.7-1.5-2-1.5h-3v3.1z" fill="#fff"/><circle cx="24" cy="22.5" r="2.6" fill="#b5ff16"/></svg><span>RASSTRO</span></a>
  <form className="nav-search" onSubmit={buscarProduto} role="search">
- <input aria-label="Buscar produtos" maxLength={160} value={qTopo} onChange={e=>QT(e.target.value)} placeholder="Buscar produtos..."/>
+ <input aria-label="Buscar produtos" maxLength={160} value={qTopo} onChange={e=>QT(e.target.value)} placeholder="Buscar"/>
  <button type="submit" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
  </form>
- <a className="wide" href="#vitrine" onClick={()=>filtrar("Destaques")}>Vitrine</a>
- <button onClick={()=>mostrar(null)}>Minhas metas ({Object.keys(metas).length})</button>
- <a aria-label="Favoritos" href="#vitrine" onClick={()=>filtrar("Favoritos")}>♡ {fav.length}</a>
- <a href="#salvos">Meus links ({links.length})</a>
+ <div className="rs-atalhos">
+ <a href="#vitrine" onClick={()=>filtrar("Destaques")}>Vitrine</a>
+ <button onClick={()=>mostrar(null)}>Minhas metas{Object.keys(metas).length>0&&<small>{Object.keys(metas).length}</small>}</button>
+ <a href="#salvos">Meus links{links.length>0&&<small>{links.length}</small>}</a>
+ <a aria-label={"Favoritos ("+fav.length+")"} title="Favoritos" href="#vitrine" onClick={()=>filtrar("Favoritos")}><svg width="19" height="19" viewBox="0 0 24 24" fill={fav.length?"#b5ff16":"none"} stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 21 3.8 13C-2 7 5.6-1 12 5.7 18.4-1 26 7 20.2 13Z"/></svg>{fav.length>0&&<small>{fav.length}</small>}</a>
+ </div>
  {user?<Conta key={dono} user={user} painel={painel} onPreferencia={setPreferencia} trocar={()=>{setEmailLogin("");abrirLogin("Escolha outra conta para entrar.")}}/>:<button className="btn-login" onClick={()=>abrirLogin("")}>Entrar</button>}
+ <details ref={atalhos} className="rs-mob">
+ <summary aria-label="Menu de navegação"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+ <div className="rs-pop">
+ <a href="#vitrine" onClick={()=>{recolher();filtrar("Destaques")}}>Vitrine</a>
+ <a href="#salvos" onClick={recolher}>Meus links <span>{links.length}</span></a>
+ <button onClick={()=>{recolher();atalhos.current.querySelector("summary").focus();mostrar(null)}}>Minhas metas <span>{Object.keys(metas).length}</span></button>
+ <a href="#vitrine" onClick={()=>{recolher();filtrar("Favoritos")}}>Favoritos <span>{fav.length}</span></a>
+ </div>
+ </details>
  </nav></header>
  <main>
  <div className="banner"><div className="wrap stage">
