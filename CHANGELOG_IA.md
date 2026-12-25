@@ -4,7 +4,14 @@ Arquivo mantido por **todas as IAs** que editam este repositório (`Antigravity`
 
 ## Protocolo para IAs
 Sempre que alterar código neste repositório:
-1. Adicione uma nova entrada no **topo** da seção `## Histórico` (mais recente primeiro).
+1. Adicione uma nova entrada no **topo** da seção `## Histórico
+
+### 2026-12-24 — GPT — branch `vitrine-magalu-24dez`
+- **Commit** Publicar catálogo de 43 produtos e corrigir retorno da autenticação (base df572ce).
+- **Arquivos** app/page.js, CHANGELOG_IA.md.
+- **Resumo** Contagem automática da vitrine. Login Google e link por e-mail direcionados ao domínio canônico. Site URL do Supabase atualizado de localhost para https://www.rasstro.com.br. Verificar com login real do usuário. Sem alteração na coleta dos preços ou no envio de alertas.
+- **Deploy** Prévia e produção autorizada após validação.
+` (mais recente primeiro).
 2. Informe: `data (ISO)`, `agente`, `branch`, `commits`, `arquivos`, `resumo técnico` e `status de deploy` (`preview` vs `production`).
 3. **Nunca** sobrescreva entradas anteriores e **não** publique em produção (`www.rasstro.com.br`) sem aprovação explícita do usuário — use sempre branch/deploy de prévia.
 

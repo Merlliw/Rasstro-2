@@ -122,14 +122,14 @@ export default function Home(){
   const sb=getSupabase();
   if(!sb)return setAuthMsg("Login indisponível neste ambiente.");
   setAuthMsg("Redirecionando para o Google...");
-  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin}});
+  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:"https://www.rasstro.com.br"}});
   if(error)setAuthMsg("Não foi possível iniciar o login com Google: "+error.message);
  }
  async function entrarEmail(e){
   e.preventDefault();const sb=getSupabase();
   if(!sb)return setAuthMsg("Login indisponível neste ambiente.");
   const addr=emailLogin.trim();if(!addr)return;
-  const {error}=await sb.auth.signInWithOtp({email:addr,options:{emailRedirectTo:window.location.origin}});
+  const {error}=await sb.auth.signInWithOtp({email:addr,options:{emailRedirectTo:"https://www.rasstro.com.br"}});
   setAuthMsg(error?"Erro: "+error.message:"Enviamos um link de acesso para "+addr+".");
  }
  async function sair(){const sb=getSupabase();if(sb)await sb.auth.signOut();setUser(null)}
@@ -251,7 +251,7 @@ export default function Home(){
  <input aria-label="Produto ou link" maxLength={4096} value={q} onChange={e=>{Q(e.target.value);D("")}} placeholder="Busque um produto ou cole o link"/>
  <button className="cta" disabled={!ok&&/^https?:/i.test(q.trim())}>{/^(https?:|www\.)/i.test(q.trim())?"Salvar link":"Buscar"}</button>
  </form><div role="status" style={{marginTop:10}}>{msg}</div></div>
- <div className="glass hero-in"><strong className="lime">Seleção Magalu</strong><div style={{height:138}}><Arte p={catalogo[0]}/></div><a href="#vitrine" onClick={()=>filtrar("Destaques")}>Ver os 8 produtos ↓</a></div>
+ <div className="glass hero-in"><strong className="lime">Seleção Magalu</strong><div style={{height:138}}><Arte p={catalogo[0]}/></div><a href="#vitrine" onClick={()=>filtrar("Destaques")}>Ver os {catalogo.length} produtos ↓</a></div>
  </div></div>
  <div className="wrap">
  <section className="section" id="vitrine">
