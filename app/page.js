@@ -367,9 +367,7 @@ export default function Home(){
  <div className="glass hero-in"><strong className="lime">Seleção Magalu</strong><div style={{height:138}}><Arte p={catalogo[0]}/></div><a href="#vitrine" onClick={()=>filtrar("Destaques")}>Ver os {catalogo.length} produtos ↓</a></div>
  </div></div>
  <div className="wrap">
- <section className="section" id="vitrine">
- <div className="row spread reveal"><h2>Vitrine RASSTRO</h2><span className="tag">Magalu · Lionellojas</span></div>
- <p className="aviso">Podemos receber comissão pelas compras nos links desta vitrine. {vigente?"Preços no Pix consultados em 24/12/2026, sem frete. ":""}Confira o preço e a disponibilidade na loja. Fotos da Magalu. Buscas sem resultado abrem a loja Lionellojas na Magalu.</p>
+ <section className="section" id="vitrine" aria-label="Vitrine">
  {!termo&&cat==="Destaques"&&<section className="rs-rank"><strong>Mais vendidos na Magalu ↗</strong><small>Ofertas do dia por volume de vendas · abre na Lionellojas</small><div>{maisVendidos.map(([label,filtro])=><a key={label} href={lojaMagalu+"selecao/ofertasdodia/?sortOrientation=desc&sortType=soldQuantity&filters="+filtro} target="_blank" rel="sponsored noopener">{label} ↗</a>)}</div></section>}
  <div className="row controls">
  {["Destaques",...(vigente?["Até R$ 100"]:[]),"Tecnologia","TV e áudio","Setup gamer","Casa e cozinha","Climatização","Beleza","Esporte","Ferramentas","Móveis","Livros","Pet Shop","Saúde","Favoritos"].map(c=><button key={c} className={cat===c?"on":""} aria-pressed={cat===c} onClick={()=>filtrar(c)}>{c}</button>)}
@@ -394,7 +392,7 @@ export default function Home(){
  {user&&legado&&<button onClick={importar}>Importar meus dados da versão anterior</button>}
  {user&&links.map(p=><Registro key={p.chave} item={p} salvar={novo=>gravar(chave,links.map(x=>x.chave===p.chave?novo:x),setLinks)} remover={()=>gravar(chave,links.filter(x=>x.chave!==p.chave),setLinks)}/>)}
  </section>
- <footer>RASSTRO · Compra, pagamento e entrega pela loja de destino.</footer>
+ <footer>RASSTRO · Compra, pagamento e entrega pela loja de destino. Podemos receber comissão pelas compras feitas pelos links. {vigente?"Preços no Pix consultados em 24/12/2026, sem frete. ":""}Confira preço e disponibilidade na loja.</footer>
  </div></main>
  <dialog ref={dialog} aria-label="Metas de preço">
  <div className="row spread"><strong>{ativo?"Definir meta":"Minhas metas"}</strong><button onClick={()=>dialog.current.close()}>Fechar ×</button></div>

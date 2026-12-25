@@ -20,6 +20,12 @@ Sempre que alterar código neste repositório:
 ## Histórico
 
 ### 2026-12-24 — GPT — vitrine-magalu-24dez
+- **Commit** Simplificar abertura da vitrine (base 7653f1f).
+- **Arquivos** app/page.js, CHANGELOG_IA.md.
+- **Resumo** Removidos título, etiqueta e texto de abertura. A seção começa nos mais vendidos. Aviso de comissão e condições de preços no rodapé. Preservados os 72 itens, galerias, filtros e links conforme pedido de alterar somente o bloco de abertura.
+- **Deploy** Prévia e produção após verificação.
+
+### 2026-12-24 — GPT — vitrine-magalu-24dez
 - **Commit** Cabeçalho compacto e menu móvel (base 3afe7f1).
 - **Arquivos** app/page.js, app/vitrine.css, CHANGELOG_IA.md.
 - **Resumo** Limite de largura e atalhos agrupados no desktop. Logo, busca, sessão e menu em linha única até 960px. Adicionadas duas variantes do iPhone 17 com fotos oficiais da Magalu. Total de 72 itens, 170 referências e 64 galerias múltiplas.
