@@ -20,6 +20,12 @@ Sempre que alterar código neste repositório:
 ## Histórico
 
 ### 2026-12-25 — GPT — vitrine-magalu-24dez
+- **Commit** Aplicar marca da RASSTRO no cabeçalho e na aba (base e24f84e).
+- **Arquivos** app/page.js, app/vitrine.css, app/icon.svg, public/rasstro-marca.svg e CHANGELOG_IA.md.
+- **Resumo** Símbolo azul preservado e afastado do nome vetorial transparente. Favicon com seta em degradê. Galaxy S25 azul marinho com duas fotos e preço sob consulta.
+- **Deploy** Prévia para validação antes da publicação em produção.
+
+### 2026-12-25 — GPT — vitrine-magalu-24dez
 - **Commit** Fotos e preço original em Minhas metas, base c976698.
 - **Arquivos** app/page.js, app/vitrine.css, CHANGELOG_IA.md.
 - **Resumo** Miniatura vinculada à loja, valores original e desejado na lista e na edição. O preço original é preenchido com a última consulta válida do dia ou informado pela pessoa. Metas antigas mantêm o valor desejado e permitem completar o original. Dados locais separados por conta. Incluídos Arno Xtreme Force 2 em 1 e Moto G35 Grafite com cinco fotos oficiais. Cadastro da Meta adiado pelo usuário.
