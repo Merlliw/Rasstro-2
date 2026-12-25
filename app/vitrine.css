@@ -175,3 +175,13 @@
 #rs .whats-field span{font-size:13px;font-weight:700;color:#18223d}
 #rs .whats-check{display:flex;align-items:center;gap:8px;font-size:13px;color:#4a5670;width:100%;cursor:pointer}
 #rs .whats-check input{width:16px;height:16px;padding:0;accent-color:var(--blue)}
+#rs .galeria button.ampliar{position:absolute;top:0;left:0;display:grid;place-items:center;background:#fff;color:#0b1b44;border:1px solid #dce4f2;border-radius:50%;width:34px;height:34px;padding:0;box-shadow:0 2px 8px #17215315;cursor:zoom-in}
+#rs .galeria button.ampliar:hover{background:#ebf2ff}
+#rs dialog.foto-modal{position:fixed;inset:0;margin:auto;width:min(94vw,900px);max-height:94dvh;padding:20px;overflow:auto;background:white;color:#14213b;text-align:left;box-shadow:0 22px 90px #04091b44}
+#rs .foto-modal .row strong{flex:1;min-width:100px}
+#rs .foto-grande{position:relative;display:grid;place-items:center;width:100%;height:min(69dvh,760px);margin:12px 0}
+#rs .foto-grande img,#rs article:hover .foto-grande img{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;transform:none}
+#rs .foto-grande .g-nav{opacity:1;width:42px;height:42px;font-size:28px;background:#101d39de}
+#rs .galeria:focus-within .g-nav{opacity:1}
+body:has(.foto-modal[open]){overflow:hidden}
+@media(max-width:560px){#rs .galeria button.ampliar{width:27px;height:27px;top:-4px;left:-4px}#rs .foto-grande{height:55dvh}#rs dialog.foto-modal{padding:14px}#rs .foto-grande .g-nav{width:34px;height:34px}}
