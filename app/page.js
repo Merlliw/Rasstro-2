@@ -4,6 +4,7 @@ import {brl} from "../data/produtos";
 import {getSupabase} from "../lib/supabase";
 import Conta from "./Conta";
 import "./arte.css";
+import "./vitrine.css";
 import {mesclar,salvarLocal,migrar,ler,vigenteEm,identificar,restaurar,centavos} from "../lib/links.mjs";
 
 const validaFav=v=>Array.isArray(v)&&v.every(x=>typeof x==="string");
