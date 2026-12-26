@@ -4,8 +4,13 @@ import {brl} from "../data/produtos";
 import {getSupabase} from "../lib/supabase";
 import Conta from "./Conta";
 import "./arte.css";
-import "./vitrine.css";
+import {mesclar,salvarLocal,migrar,ler,vigenteEm,identificar,restaurar,centavos} from "../lib/links.mjs";
 
+const validaFav=v=>Array.isArray(v)&&v.every(x=>typeof x==="string");
+const validaMetas=v=>v&&typeof v==="object"&&!Array.isArray(v)&&Object.values(v).every(m=>{
+ const {alvo,original}=dadosMeta(m);
+ return Number.isFinite(alvo)&&alvo>0&&(original==null||Number.isFinite(original)&&original>0);
+});
 // Ofertas observadas na vitrine pública da loja, sem extrapolar o histórico.
 const consulta = "2026-12-24";
 const lojaMagalu="https://www.magazinevoce.com.br/magazinelionellojas/";
@@ -103,7 +108,7 @@ const catalogo = [
   ["Ventilador Arno Xtreme Force 2 em 1","40 cm · Preto e azul","Climatização",null,"ventilador","#64e0ff","https://www.magazinevoce.com.br/magazinelionellojas/ventilador-2-em-1-desmontavel-40-cm-arno-xtreme-force-breeze-preto-com-azul/p/gjb27015hj/ar/arvc/",["https://a-static.mlcdn.com.br/800x560/ventilador-2-em-1-desmontavel-40-cm-arno-xtreme-force-breeze-preto-com-azul/centerkennedycomercioltda/129193p/f0734eea58bc245210b1338abfce4693.jpg","https://a-static.mlcdn.com.br/800x560/ventilador-2-em-1-desmontavel-40-cm-arno-xtreme-force-breeze-preto-com-azul/centerkennedycomercioltda/129193p/5f6a646968292b382b88967c7b5e8a3d.jpg","https://a-static.mlcdn.com.br/800x560/ventilador-2-em-1-desmontavel-40-cm-arno-xtreme-force-breeze-preto-com-azul/centerkennedycomercioltda/129193p/f2794d43ce2785f2842eb45dbc163ea2.jpg"]],
   ["Motorola Moto G35 · Grafite","128 GB · 5G","Tecnologia",null,"celular","#a7acbc","https://www.magazinevoce.com.br/magazinelionellojas/smartphone-motorola-moto-g35-128gb-grafite-5g-4gb-ram-8gb-ram-boost-67-cam-dupla-selfie-16mp/p/238760600/te/mg35/",["https://a-static.mlcdn.com.br/800x560/smartphone-motorola-moto-g35-128gb-grafite-5g-4gb-ram-8gb-ram-boost-67-cam-dupla-selfie-16mp/magazineluiza/238760600/ba12f37080f56d50af4da6142cc84757.jpg","https://a-static.mlcdn.com.br/800x560/smartphone-motorola-moto-g35-128gb-grafite-5g-4gb-ram-8gb-ram-boost-67-cam-dupla-selfie-16mp/magazineluiza/238760600/2e8ae4ddd798d9b85fdb3abacc9adb31.jpg"]],
   ["Samsung Galaxy S25 Azul Marinho","5G · 256 GB · 12 GB RAM","Tecnologia",null,"celular","#68d9aa","https://www.magazinevoce.com.br/magazinelionellojas/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-marinho-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/p/238921100/te/gs25/",["https://a-static.mlcdn.com.br/800x560/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-marinho-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/magazineluiza/238921100/b3a77acaa46d6b4acbb8d8fabab1c92e.jpg","https://a-static.mlcdn.com.br/800x560/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-marinho-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/magazineluiza/238921100/be9250e2fea52fd7bfb7c4c771c909ac.jpg"]]
-].map(([nome,detalhe,grupo,preco,tipo,cor,url,img])=>({nome,detalhe,grupo,preco,tipo,cor,url,imgs:Array.isArray(img)?img:img?[img]:[],loja:"Magalu"}));
+].map(([nome,detalhe,grupo,preco,tipo,cor,url,img])=>({id:identificar(url).chave,nome,detalhe,grupo,preco,tipo,cor,url,imgs:Array.isArray(img)?img:img?[img]:[],loja:"Magalu"}));
 
 function ImagemMagalu({url,nome,ampliada=false,indisponivel}){
  const [tentativa,proxima]=useState(0);
@@ -229,8 +234,17 @@ function Sino(){
 }
 function normal(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
 export default function Home(){
+ const [user,setUser]=useState(null);
+ useEffect(()=>{
+  const sb=getSupabase();if(!sb)return;
+  const {data}=sb.auth.onAuthStateChange((_ev,session)=>setUser(session?.user||null));
+  return ()=>data.subscription.unsubscribe();
+ },[]);
+ return <Vitrine key={user?.id||"visitante"} user={user}/>;
+}
+function Vitrine({user}){
  const [links,setLinks]=useState([]),[fav,F]=useState([]),[metas,M]=useState({});
- const [q,Q]=useState(""),[qTopo,QT]=useState(""),[termo,T]=useState(""),[cat,C]=useState("Destaques"),[loja,L]=useState("Todas"),[ordem,O]=useState("Padrão");
+ const [q,Q]=useState(""),[qTopo,QT]=useState(""),[termo,T]=useState(""),[cat,C]=useState("Destaques"),[ordem,O]=useState("Padrão");
  const [msg,D]=useState(""),[ativo,A]=useState(null),[ok,K]=useState(false);
  const dialog=useRef(null);
  const atalhos=useRef(null);
@@ -251,32 +265,30 @@ export default function Home(){
   };
  },[]);
  const [vigente,V]=useState(false);
- const [user,setUser]=useState(null),[emailLogin,setEmailLogin]=useState(""),[authMsg,setAuthMsg]=useState("");
+ const [emailLogin,setEmailLogin]=useState(""),[authMsg,setAuthMsg]=useState("");
  const authDialog=useRef(null),painel=useRef(null);
  const [legado,existeLegado]=useState(false);
+
+ const bloqueados=useRef(new Set()), versoes=useRef(new Map());
  function importar(){
-  if(!user||!ok||!window.confirm("Importar os links, favoritos e metas da versão anterior deste navegador? Confirme apenas se esses dados são seus."))return;
+  if(!user||!ok||!window.confirm("Confirma que estes dados antigos são seus? Importar apenas neste navegador para a conta atual?"))return;
   try{
-   const anteriores=JSON.parse(localStorage.getItem("rasstro:links:v2")||localStorage.getItem("rasstro:links:v1")||"[]").map(restaurar).filter(Boolean);
-   const antigos=JSON.parse(localStorage.getItem("rs:fav")||"[]");
-   const alvos=JSON.parse(localStorage.getItem("rs:metas")||"{}");
-   const nomes=catalogo.map(p=>p.nome);
-   if(gravar(chave,[...links,...anteriores.filter(a=>!links.some(l=>l.chave===a.chave))],setLinks)&&
-    gravar(favoritos,[...new Set([...fav,...antigos.filter(n=>nomes.includes(n))])],F)&&
-    gravar(metasKey,{...Object.fromEntries(Object.entries(alvos).filter(([n,v])=>nomes.includes(n)&&Number.isFinite(v))),...metas},M)){
-    localStorage.setItem("rs:importado","1");existeLegado(false)
+   const antigos=["rasstro:links:v2","rasstro:links:v1"].flatMap(k=>ler(localStorage,k,[],Array.isArray));
+   const preferencias=migrar(catalogo,ler(localStorage,"rs:fav",[],validaFav),ler(localStorage,"rs:metas",{},validaMetas));
+   if(gravar(chave,mesclar(links,antigos),setLinks)&&
+      gravar(favoritos,[...new Set([...fav,...preferencias.favoritos])],F)&&
+      gravar(metasKey,{...preferencias.metas,...metas},M)){
+    localStorage.setItem(marcador,"1");existeLegado(false);D("Importação concluída neste navegador.");
    }
-  }catch{D("Não foi possível importar os dados antigos.")}
+  }catch{D("Não foi possível importar os dados antigos. Os originais foram preservados.")}
  }
+
  const [preferencia,setPreferencia]=useState(false);
  const dono=user?.id||"visitante";
  const chave="rasstro:links:v3:"+dono;
  const favoritos="rs:fav:"+dono, metasKey="rs:metas:"+dono;
- useEffect(()=>{
-  const sb=getSupabase();if(!sb)return;
-  const {data}=sb.auth.onAuthStateChange((_ev,session)=>setUser(session?.user||null));
-  return ()=>data.subscription.unsubscribe();
- },[]);
+ const marcador="rs:importado:v4:"+dono;
+
  useEffect(()=>{setPreferencia(false);dialog.current?.close();if(user)authDialog.current?.close()},[dono]);
  function abrirConta(whatsapp=false){
   if(!user)return abrirLogin();
@@ -288,36 +300,52 @@ export default function Home(){
   const sb=getSupabase();
   if(!sb)return setAuthMsg("Login indisponível neste ambiente.");
   setAuthMsg("Redirecionando para o Google...");
-  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{queryParams:{prompt:"select_account"},redirectTo:"https://www.rasstro.com.br"}});
+  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{queryParams:{prompt:"select_account"},redirectTo:window.location.origin}});
   if(error)setAuthMsg("Não foi possível iniciar o login com Google: "+error.message);
  }
  async function entrarEmail(e){
   e.preventDefault();const sb=getSupabase();
   if(!sb)return setAuthMsg("Login indisponível neste ambiente.");
   const addr=emailLogin.trim();if(!addr)return;
-  const {error}=await sb.auth.signInWithOtp({email:addr,options:{emailRedirectTo:"https://www.rasstro.com.br"}});
+  const {error}=await sb.auth.signInWithOtp({email:addr,options:{emailRedirectTo:window.location.origin}});
   setAuthMsg(error?"Erro: "+error.message:"Enviamos um link de acesso para "+addr+".");
  }
  useEffect(()=>{
-  const atualizar=()=>V(new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Sao_Paulo"}).format(new Date())===consulta);
+  const atualizar=()=>V(vigenteEm(consulta));
   atualizar();const timer=setInterval(atualizar,30000);return ()=>clearInterval(timer);
  },[]);
  useEffect(()=>{
-  K(false);setLinks([]);F([]);M({});D("");A(null);
+  const lerSeguro=(k,padrao,validar)=>{
+   try{return ler(localStorage,k,padrao,validar)}
+   catch{bloqueados.current.add(k);D("Dados locais inválidos ou inacessíveis. A coleção afetada foi preservada.");return padrao}
+  };
+  const dados=migrar(catalogo,lerSeguro(favoritos,[],validaFav),lerSeguro(metasKey,{},validaMetas));
+  const registros=lerSeguro(chave,[],v=>Array.isArray(v)&&v.every(x=>{
+   const r=restaurar(x);
+   return r&&r.historico.length===(x.historico??[]).length;
+  })).map(restaurar);
+  setLinks(registros);F(dados.favoritos);M(dados.metas);K(true);
+  for(const [k,v] of [[favoritos,dados.favoritos],[metasKey,dados.metas],[chave,registros]]){
+   try{
+    if(bloqueados.current.has(k))continue;
+    const original=localStorage.getItem(k);
+    versoes.current.set(k,original);
+    if(k!==chave&&original!==null&&original!==JSON.stringify(v))salvarLocal(localStorage,versoes.current,k,v);
+   }catch{D("Não foi possível atualizar as preferências locais.")}
+  }
   try{
-   const read=(k,d)=>JSON.parse(localStorage.getItem(k)||d);
-   existeLegado(!localStorage.getItem("rs:importado")&&["rasstro:links:v1","rasstro:links:v2","rs:fav","rs:metas"].some(k=>localStorage.getItem(k)?.length>2));
-   setLinks(read(chave,"[]").map(restaurar).filter(Boolean));
-   F(read(favoritos,"[]").filter(n=>catalogo.some(p=>p.nome===n)));M(Object.fromEntries(Object.entries(read(metasKey,"{}")).filter(([n])=>catalogo.some(p=>p.nome===n))));K(true);
-  }catch{D("Não foi possível ler os dados deste navegador.")}
+   existeLegado(!localStorage.getItem(marcador)&&!localStorage.getItem("rs:importado")&&
+    ["rasstro:links:v1","rasstro:links:v2","rs:fav","rs:metas"].some(k=>localStorage.getItem(k)?.length>2));
+  }catch{D("Armazenamento local indisponível.")}
  },[dono]);
+
  useEffect(()=>{
   const els=document.querySelectorAll("#rs .reveal");
   if(!("IntersectionObserver" in window)){els.forEach(el=>el.classList.add("in"));return}
   const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");obs.unobserve(e.target)}})},{threshold:0.08,rootMargin:"0px 0px -24px 0px"});
   els.forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight){el.classList.add("in")}else{obs.observe(el)}});
   return ()=>obs.disconnect();
- },[cat,loja,termo,ordem,vigente,fav]);
+ },[cat,termo,ordem,vigente,fav]);
  useEffect(()=>{
   const root=document.getElementById("rs");
   if(!root)return;
@@ -337,11 +365,11 @@ export default function Home(){
   return ()=>{window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",onScroll);if(raf)cancelAnimationFrame(raf)};
  },[]);
  function gravar(k,d,set){
-  if(!ok)return false;
-  try{localStorage.setItem(k,JSON.stringify(d));set(d);return true}
-  catch{D("Sem acesso ao armazenamento do navegador.");return false}
+  if(!ok||bloqueados.current.has(k)){D("Coleção indisponível. Os dados originais foram preservados.");return false}
+  try{salvarLocal(localStorage,versoes.current,k,d);set(d);return true}
+  catch{D("Não foi possível gravar. Recarregue se outra aba alterou os dados.");return false}
  }
- function filtrar(c){C(c);L("Todas");T("");Q("");QT("");O("Padrão");D("")}
+ function filtrar(c){C(c);T("");Q("");QT("");O("Padrão");D("")}
  function buscarProduto(e){buscar(e,qTopo)}
  function buscar(e,entrada=q){
   e.preventDefault();const v=entrada.trim();
@@ -351,10 +379,9 @@ export default function Home(){
    if(!item)return D("Use o endereço completo do produto, com https://. Abra links curtos na loja antes de copiar.");
    if(links.some(x=>x.chave===item.chave))return D("Esse produto já está nos seus links.");
    if(gravar(chave,[item,...links],setLinks)){
-    const sb=getSupabase();
-    if(sb&&user)void sb.from("links_monitorados").upsert({user_id:user.id,chave:item.chave,loja:item.loja,url:item.url,nome:item.nome},{onConflict:"user_id,chave"}).then(({error})=>{if(error)D("Link salvo apenas neste navegador.")});
-    Q("");D("Link salvo neste navegador para sua conta. Registre o preço em Meus links.");document.getElementById("salvos").scrollIntoView();
+    Q("");QT("");D("Link salvo neste navegador.");document.getElementById("salvos")?.scrollIntoView();
    }
+
   }else{
    const dest=pesquisaMagalu(v);
    if(dest&&!catalogo.some(p=>corresponde(p,v))){window.location.assign(dest);return}
@@ -362,11 +389,11 @@ export default function Home(){
   }
  }
  const mostrar=(p)=>{if(!user){abrirLogin("Entre com Google para criar metas e monitorar preços.");return}A(p);dialog.current.showModal()};
- const lista=catalogo.filter(p=>(cat==="Destaques"||(cat==="Favoritos"&&fav.includes(p.nome))||(cat==="Até R$ 100"&&(!vigente||(p.preco!=null&&p.preco<=100)))||cat===p.grupo)
- &&(loja==="Todas"||p.loja===loja)&&corresponde(p,termo))
+ const lista=catalogo.filter(p=>(cat==="Destaques"||(cat==="Favoritos"&&fav.includes(p.id))||(cat==="Até R$ 100"&&(!vigente||(p.preco!=null&&p.preco<=100)))||cat===p.grupo)
+ &&corresponde(p,termo))
  .sort((a,b)=>ordem==="Nome"?a.nome.localeCompare(b.nome,"pt-BR"):vigente&&ordem==="Menor preço"?(a.preco??Infinity)-(b.preco??Infinity):0);
  function salvarMeta(valores){
-  if(!gravar(metasKey,{...metas,[ativo.nome]:valores},M))return false;
+  if(!gravar(metasKey,{...metas,[ativo.id]:valores},M))return false;
   A(null);return true;
  }
  return <div id="rs">
@@ -433,30 +460,30 @@ export default function Home(){
  {termo&&<div className="rs-results"><p>{lista.length} resultado(s) para “{termo}”</p>{pesquisaMagalu(termo)&&<a className="store-cta" href={pesquisaMagalu(termo)} target="_blank" rel="noopener sponsored">Ver mais na Magalu ↗</a>}</div>}
  {!lista.length&&<p>Nenhum produto nesta seleção. <button onClick={()=>filtrar("Destaques")}>Mostrar todos</button></p>}
  <div className="cards">{lista.map((p,idx)=>{
- const f=fav.includes(p.nome);
- return <article key={p.nome} className="reveal" style={{"--d":Math.min(idx*55,330)+"ms"}}>
+ const f=fav.includes(p.id);
+ return <article key={p.id} className="reveal" style={{"--d":Math.min(idx*55,330)+"ms"}}>
  <div className="photo magfoto-real">
  <FotoProduto p={p}/>
- <button className="heart" disabled={!ok} aria-pressed={f} aria-label={"Favoritar "+p.nome} onClick={()=>gravar(favoritos,f?fav.filter(n=>n!==p.nome):[...fav,p.nome],F)}>{f?"♥":"♡"}</button></div>
+ <button className="heart" disabled={!ok} aria-pressed={f} aria-label={"Favoritar "+p.nome} onClick={()=>gravar(favoritos,f?fav.filter(n=>n!==p.id):[...fav,p.id],F)}>{f?"♥":"♡"}</button></div>
  <div className="info"><small>{p.grupo}</small><h3>{p.nome}</h3><small>{p.detalhe}</small>
  {vigente&&p.preco!=null?<div className="pix"><strong className="value">{brl(p.preco)}</strong> no Pix</div>:<small>Consultar preço na loja</small>}
  <div className="row actions"><a className="magbuy" href={p.url} target="_blank" rel="sponsored noopener">Ver no Magalu ↗</a>
- <button aria-label={"Definir meta para "+p.nome} onClick={()=>mostrar(p)} style={{color:metas[p.nome]?"#073ff5":"inherit"}}><Sino/></button></div></div>
+ <button aria-label={"Definir meta para "+p.nome} onClick={()=>mostrar(p)} style={{color:metas[p.id]?"#073ff5":"inherit"}}><Sino/></button></div></div>
  </article>})}</div></section>
 <section className="sheet reveal" id="salvos"><div className="row spread"><h3>Meus links e alertas ({links.length})</h3>{!user&&<button className="btn-login-dark" onClick={()=>abrirLogin("Entre com Google para acompanhar preços e definir metas.")}>Entrar com Google</button>}</div>
- <p>{user?"Sua conta está conectada ("+user.email+"). Os links e as metas ficam neste navegador. Registre os preços manualmente.":"Entre para salvar links e metas neste navegador. Os avisos automáticos ainda não estão ativos."}</p>
+ <p>{user?"Links, histórico, favoritos e metas ficam apenas neste navegador, separados por conta.":"Entre para salvar links neste navegador. Os avisos automáticos ainda não estão ativos."}</p>
  {user&&<button onClick={()=>abrirConta(true)}>{preferencia?"Gerenciar WhatsApp":"Configurar WhatsApp (opcional)"}</button>}
  {user&&legado&&<button onClick={importar}>Importar meus dados da versão anterior</button>}
  {user&&links.map(p=><Registro key={p.chave} item={p} salvar={novo=>gravar(chave,links.map(x=>x.chave===p.chave?novo:x),setLinks)} remover={()=>gravar(chave,links.filter(x=>x.chave!==p.chave),setLinks)}/>)}
  </section>
- <footer>RASSTRO · Compra, pagamento e entrega pela loja de destino. Podemos receber comissão pelas compras feitas pelos links. {vigente?"Preços no Pix consultados em 24/12/2026, sem frete. ":""}Confira preço e disponibilidade na loja.</footer>
+ <footer>RASSTRO · Compra, pagamento e entrega pela loja de destino. Podemos receber comissão pelas compras feitas pelos links. {vigente?"Preços no Pix consultados em " + consulta.split("-").reverse().join("/") + ", sem frete. ":""}Confira preço e disponibilidade na loja.</footer>
  </div></main>
  <dialog ref={dialog} className="metas-painel" aria-label="Metas de preço">
  <div className="row spread"><strong>{ativo?"Definir meta":"Minhas metas"}</strong><button onClick={()=>dialog.current.close()}>Fechar ×</button></div>
  {user&&<div className="rs-remind">{preferencia?"Preferência de WhatsApp salva. O envio ainda não está ativo.":"Salve sua meta mesmo sem WhatsApp. Para futuros avisos, cadastre o número e autorize o envio."}<br/><button onClick={()=>abrirConta(true)}>{preferencia?"Editar WhatsApp":"Configurar WhatsApp (opcional)"}</button></div>}
- {ativo?<FormularioMeta key={ativo.nome} p={ativo} salva={metas[ativo.nome]} vigente={vigente} gravarMeta={salvarMeta} voltar={()=>A(null)}/>
+ {ativo?<FormularioMeta key={ativo.id} p={ativo} salva={metas[ativo.id]} vigente={vigente} gravarMeta={salvarMeta} voltar={()=>A(null)}/>
  :<div>{!Object.keys(metas).length&&<p>Use o sino de um produto para definir uma meta.</p>}
- {catalogo.filter(p=>metas[p.nome]).map(p=><ItemMeta key={p.nome} p={p} salva={metas[p.nome]} vigente={vigente} editar={()=>A(p)} remover={()=>{const nova={...metas};delete nova[p.nome];gravar(metasKey,nova,M)}}/>)}</div>}
+ {catalogo.filter(p=>metas[p.id]).map(p=><ItemMeta key={p.id} p={p} salva={metas[p.id]} vigente={vigente} editar={()=>A(p)} remover={()=>{const nova={...metas};delete nova[p.id];gravar(metasKey,nova,M)}}/>)}</div>}
  <p><small>Metas salvas neste navegador. Não enviamos notificações.</small></p>
  </dialog>
  <dialog ref={authDialog} className="auth-dialog" aria-label="Entrar na RASSTRO">
@@ -466,49 +493,6 @@ export default function Home(){
  <div className="auth-sep"><span>ou por e-mail</span></div>
  <form onSubmit={entrarEmail} className="auth-email"><input type="email" required value={emailLogin} onChange={e=>setEmailLogin(e.target.value)} placeholder="seuemail@exemplo.com"/><button type="submit" className="cta">Enviar link</button></form>
  </dialog></div>
-}
-
-
-function identificar(valor) {
-  let u;
-  try { u = new URL(valor.trim()); } catch { return null; }
-  if (u.protocol !== "https:" || u.username || u.password || u.port) return null;
-  const host = u.hostname.replace(/^www\./, "");
-  const caminho = u.pathname;
-  let id, loja;
-  if (["amazon.com.br","amazon.com"].includes(host)) {
-    id = caminho.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([a-z0-9]{10})(?:\/|$)/i)?.[1]?.toUpperCase();
-    loja = "Amazon";
-  } else if (["mercadolivre.com.br","produto.mercadolivre.com.br"].includes(host)) {
-    id = caminho.match(/\/(?:p\/|up\/)?(MLB-?\d+)(?:[-/]|$)/i)?.[1]?.replace("-","").toUpperCase();
-    loja = "Mercado Livre";
-  } else if (host === "shopee.com.br") {
-    id = caminho.match(/(?:-i\.|\/product\/)(\d+[./]\d+)\/?$/)?.[1]?.replace("/",".");
-    loja = "Shopee";
-  } else if (["magazineluiza.com.br","magalu.com","m.magazineluiza.com.br","magazinevoce.com.br"].includes(host)) {
-    id = caminho.match(/\/p\/([a-z0-9]+)(?:\/|$)/i)?.[1]?.toLowerCase();
-    loja = "Magalu";
-  }
-  if (!id) return null;
-  return { chave: loja + ":" + host.replace(/^(produto|m)\./,"") + ":" + id, loja, id, url: u.href };
-}
-
-
-function restaurar(valor){
- const obj=typeof valor==="string"?{url:valor}:valor;
- const link=identificar(obj?.url);
- if(!link)return null;
- return {...link,nome:typeof obj.nome==="string"?obj.nome:"",
-  alvo:Number.isSafeInteger(obj.alvo)&&obj.alvo>0?obj.alvo:null,
-  historico:Array.isArray(obj.historico)?obj.historico.filter(x=>Number.isSafeInteger(x?.centavos)&&x.centavos>0&&Number.isFinite(Date.parse(x.data))):[]};
-}
-
-function centavos(valor){
- const s=valor.trim().replace(/^R\$\s*/i,"");
- if(!s)return null;
- if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(s)&&!/^\d+\.\d{1,2}$/.test(s))return NaN;
- const n=Math.round(Number((/\.\d{1,2}$/.test(s)?s:s.replace(/\./g,"")).replace(",","."))*100);
- return n>0&&Number.isSafeInteger(n)?n:NaN;
 }
 
 function Registro({item,salvar,remover}){
@@ -522,7 +506,7 @@ function Registro({item,salvar,remover}){
   const nome=campos.nome.value.trim(), alvo=centavos(campos.alvo.value), preco=centavos(campos.preco.value);
   if(Number.isNaN(alvo)||Number.isNaN(preco))return avisar("Use valores positivos, como 149,90.");
   const historico=preco?[...h,{centavos:preco,data:new Date().toISOString()}]:h;
-  if(!salvar({...item,nome,alvo,historico}))return avisar("Não foi possível salvar neste navegador.");
+  if(!salvar({...item,nome,alvo,historico}))return avisar("Não foi possível salvar. Verifique o armazenamento ou recarregue.");
   campos.preco.value="";
   avisar(preco?"Preço registrado.":"Dados salvos.");
  }
@@ -547,8 +531,8 @@ function Registro({item,salvar,remover}){
    {h.length>30&&<small>Gráfico dos últimos 30 registros.</small>}
    <div style={{maxHeight:200,overflowY:"auto"}}>{[...h].reverse().map((x,i)=><div key={i} className="row spread line"><time dateTime={x.data}>{new Date(x.data).toLocaleString("pt-BR")}</time><strong>{dinheiro(x.centavos)}</strong></div>)}</div>
   </details>}
-  {confirma?<div className="row">Remover o link e todo o histórico?
-   <button onClick={()=>confirmar(false)}>Cancelar</button><button onClick={remover}>Sim, remover</button></div>
+  {confirma?<div className="row">Remover o link e o histórico deste navegador?
+   <button onClick={()=>confirmar(false)}>Cancelar</button><button onClick={()=>{if(!remover())avisar("Não foi possível remover. Recarregue e tente novamente.")}}>Sim, remover</button></div>
   :<button onClick={()=>confirmar(true)}>Remover link</button>}
  </div>
 }
